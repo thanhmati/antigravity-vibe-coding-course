@@ -1,4 +1,4 @@
-# 📘 Bài 1: Antigravity 2.0 — Triết Lý Agent-First
+# 📘 Bài 5.1: Triết Lý Agent-First trong Google Antigravity
 
 > **Section:** Multi-Agent Systems & Orchestration — Hệ thống nhiều Agent phối hợp  
 > **Thời lượng:** 15-20 phút  
@@ -10,42 +10,32 @@
 
 Sau bài này, bạn sẽ:
 
-- ✅ Hiểu rõ sự dịch chuyển từ tư duy **Chat-first** (Hỏi-Đáp) sang **Agent-first** (Tự trị).
-- ✅ Nắm được cấu trúc hoạt động cốt lõi của một hệ thống **Agent-first** trong Antigravity 2.0.
-- ✅ Biết cách chuẩn bị và thay đổi mindset khi làm việc với AI ở cấp độ hệ thống thay vì chat đơn thuần.
+- ✅ Hiểu rõ sự dịch chuyển từ tư duy **Chat-first** (Hỏi-Đáp) sang **Agent-first** (Tự trị & Điều phối)
+- ✅ Nắm được **3 cột trụ** giúp hệ thống Agent-first chạy an toàn trên cả **Antigravity App**, **CLI (`agy`)**, **IDE Extensions**, và **Remote Agents**
+- ✅ Chuẩn bị đúng tâm thế **Supervisor / Kiến trúc sư** cho cả Non-Developer và Developer
 
 ---
 
 ## 1. Sự dịch chuyển: Chat-First vs Agent-First
 
-Trong kỷ nguyên đầu của lập trình hỗ trợ bởi AI, hầu hết các công cụ (như ChatGPT, GitHub Copilot) hoạt động theo mô hình **Chat-first**:
+Trong giai đoạn đầu của AI hỗ trợ làm việc, hầu hết các công cụ hoạt động theo mô hình **Chat-first**:
+- Bạn gửi một prompt, AI trả lời chữ/code, bạn tự copy-paste áp dụng vào file.
+- Gặp lỗi, bạn tự copy log lỗi ném lại vào ô chat. Mọi thứ diễn ra **tuần tự (synchronous)** và bạn bị trói chặt trước màn hình.
 
-*   **Chat-first (Hỏi - Đáp liên tục):**
-    *   Bạn đưa ra yêu cầu (prompt).
-    *   AI sinh ra code hoặc hướng dẫn.
-    *   Bạn copy-paste hoặc nhấn apply để áp dụng vào file hiện tại.
-    *   Mọi hành động xảy ra tuần tự, bạn luôn phải túc trực trước màn hình để copy/dán hoặc approve từng dòng sửa đổi.
-    *   Nếu gặp lỗi biên dịch, bạn phải copy log lỗi ném ngược lại vào khung chat để AI sửa tiếp.
-
-Antigravity 2.0 giới thiệu một triết lý hoàn toàn mới: **Agent-first**:
-
-*   **Agent-first (Ủy quyền & Tự trị):**
-    *   Bạn giao cho AI một **Mục tiêu lớn** (Goal) thay vì chỉ một câu lệnh sửa code nhỏ.
-    *   AI tự động kích hoạt chế độ **Planning Mode**, phân tích dự án, viết ra kế hoạch thực thi (`implementation_plan.md`) và danh sách các đầu việc (`task.md`).
-    *   AI tự động thực thi các công việc trong môi trường isolated (như Git Worktree), tự động chạy test, phát hiện lỗi build và tự sửa lỗi (Self-Healing) mà không cần sự can thiệp của bạn.
-    *   Bạn chỉ đóng vai trò là người giám sát (Supervisor), duyệt kế hoạch ở đầu quy trình và nghiệm thu kết quả (`walkthrough.md`) ở cuối quy trình.
+**Google Antigravity** (App, CLI, IDE Extensions, SDK) được xây dựng quanh triết lý **Agent-first**:
+- Bạn giao cho AI một **Mục tiêu hoàn chỉnh** (hoặc khởi động `/plan`, `/goal`, `/swarm`, `/teamwork`).
+- Agent tự phân tích ngữ cảnh, lập kế hoạch (`Implementation Plan`), chia việc nếu cần, sửa file trực tiếp hoặc trong **Git Worktree cô lập**, tự kiểm chứng bằng **Terminal Sandbox / Unit Test / Built-in Browser** và tổng hợp báo cáo nghiệm thu.
+- Bạn đóng vai **Người duyệt & Giám sát (Supervisor)**: duyệt kế hoạch ở đầu quy trình (hoặc cho chạy tự động), trả lời khi Agent hỏi ý kiến, và nghiệm thu diff/ảnh chụp ở cuối quy trình.
 
 ---
 
-## 2. Các cột trụ của Triết lý Agent-First trong Antigravity 2.0
-
-Để hiện thực hóa triết lý này, Antigravity 2.0 xây dựng 3 cột trụ kỹ thuật chính:
+## 2. Ba cột trụ của Triết lý Agent-First
 
 ```mermaid
 graph TD
-    A["🚀 Agent-First Paradigm"] --> B["1. Tự trị & Lập kế hoạch<br/>(Planning & Artifacts)"]
-    A --> C["2. Cô lập môi trường<br/>(Git Worktree & Context Isolation)"]
-    A --> D["3. Tương tác không đồng bộ<br/>(Inbox & /agents panel)"]
+    A["🚀 Agent-First Paradigm"] --> B["1. Tự trị & Minh bạch qua Artifacts\n(Implementation Plan · Task · Walkthrough)"]
+    A --> C["2. Cô lập & Bảo vệ an toàn\n(Git Worktree · Context Isolation · Terminal Sandbox)"]
+    A --> D["3. Thực thi nền & Đa thiết bị\n(Background Subagents · Automations · Remote Agents/Control)"]
 
     style A fill:#3b82f6,stroke:#2563eb,color:#fff
     style B fill:#10b981,stroke:#059669,color:#fff
@@ -53,34 +43,38 @@ graph TD
     style D fill:#ec4899,stroke:#db2777,color:#fff
 ```
 
-### 2.1 Tự trị và Lập kế hoạch thông qua Artifacts
-Thay vì lưu trữ tiến độ trong lịch sử chat dài dặc và dễ trôi tin nhắn, Agent-first sử dụng **Artifacts** để ghi lại trạng thái:
-*   `implementation_plan.md`: Bản thiết kế kiến trúc trước khi viết code.
-*   `task.md`: Bảng Kanban theo dõi tiến độ công việc real-time.
-*   `walkthrough.md`: Báo cáo nghiệm thu kết quả, kèm hình ảnh/video trực quan.
+### 2.1 Tự trị và Minh bạch qua Artifacts
+Thay vì tiến độ bị trôi mất trong 100 dòng chat, Agent ghi lại trạng thái bằng **Artifacts** tương tác:
+- **Implementation Plan:** Bản thiết kế & danh sách file dự kiến thay đổi, cho phép bạn bôi đen comment từng chỗ trước khi Agent bắt tay làm.
+- **Task / Progress:** Danh sách tiến độ tự động cập nhật theo thời gian thực.
+- **Walkthrough / Verification Report:** Báo cáo nghiệm thu kèm kết quả test, diff, và ảnh chụp Built-in Browser.
 
-### 2.2 Cô lập hoàn toàn (Isolation)
-Agent không làm việc trực tiếp trên workspace đang mở của bạn trừ khi được yêu cầu. Nó hoạt động trong một **Worktree độc lập** với Context Window sạch sẽ. Điều này giúp ngăn chặn hoàn toàn việc ghi đè code bậy bạ lên file bạn đang code dở và giảm chi phí token xuống mức tối đa.
+### 2.2 Cô lập hoàn toàn (Context & Workspace Isolation)
+- **Context Isolation:** Mỗi Subagent / Worker được sinh ra với một **Context Window sạch riêng biệt** để không bị nhiễu bởi lịch sử chat dài của Agent chính.
+- **Workspace Isolation:** Ở chế độ *Software Engineering*, Agent có thể chạy trong **Git Worktree (`New worktree mode`)** tách biệt hoàn toàn với thư mục bạn đang mở; còn mọi lệnh terminal đều được bọc bởi **Terminal Sandbox**.
 
-### 2.3 Giao tiếp không đồng bộ (Asynchronous)
-Bạn không cần ngồi nhìn Agent viết từng dòng code. Bạn có thể giao task, đóng IDE hoặc chuyển sang làm việc khác. Khi Agent hoàn thành hoặc cần quyền đặc biệt (như duyệt API key, approve merge), nó sẽ gửi thông báo vào **Inbox** trong `/agents` panel để bạn xử lý sau.
+### 2.3 Thực thi không đồng bộ (Asynchronous) mọi nơi
+Bạn không phải ngồi nhìn màn hình chờ Agent chạy xong:
+- Giao task cho Subagents hoặc `/swarm` chạy nền trong lúc bạn tiếp tục chat với Agent chính.
+- Dùng **`/automation`** cho các tác vụ lặp lại định kỳ ngay cả khi bạn không mở cuộc trò chuyện.
+- Dùng **Remote Agents** (trên cloud của Google) hoặc **Remote Control** (điều khiển máy ở nhà từ điện thoại qua `antigravity.google.com`).
 
 ---
 
 ## 📝 Tóm tắt bài học
 
-| Khía cạnh | Chat-first | Agent-first (Antigravity 2.0) |
+| Khía cạnh | Chat-first | Agent-first (Google Antigravity) |
 |---|---|---|
-| **Vai trò của bạn** | Lập trình viên trực tiếp chỉ đạo | Quản lý dự án & Người duyệt (Supervisor) |
-| **Cách giao việc** | Prompt chi tiết cho từng dòng code | Đưa ra mục tiêu tổng thể (Goal) |
-| **Tiến trình** | Đồng bộ (Synchronous) - Bạn phải đợi AI phản hồi | Không đồng bộ (Asynchronous) - Chạy ngầm |
-| **Kiểm soát lỗi** | Bạn tự copy log lỗi và hỏi lại AI | Agent tự debug, tự chạy tests (Self-healing) |
+| **Vai trò của bạn** | Tự copy-paste & sửa từng dòng | Giám sát, đặt tiêu chuẩn kiểm chứng & duyệt kết quả |
+| **Cách giao việc** | Hướng dẫn từng bước nhỏ | Giao Goal hoàn chỉnh / chạy `/plan` trước |
+| **Tiến trình** | Tuần tự, chờ đợi | Song song, chạy nền, hỗ trợ Remote Agents / Control |
+| **Kiểm soát rủi ro** | Tự mắt đọc hết | Artifacts + Review Diff + Terminal Sandbox + `/browser` |
 
 ---
 
 ## ⏭️ Bài tiếp theo
 
-**[Bài 2: Antigravity 2.0: Làm quen giao diện & các thành phần chính](lesson-02-interface-and-components.md)** — Chúng ta sẽ đi sâu vào giao diện mới của Antigravity 2.0 để xem các khu vực Inbox, `/agents` panel điều hướng và cách khởi chạy Agent-first trên thực tế.
+**[Bài 5.2: Giao diện Điều phối & Thành phần Multi-Agent](lesson-02-interface-and-components.md)** — Khám phá toàn bộ thành phần điều phối Agent trên **Antigravity App** & **CLI (`agy`)**, cấu hình **Orchestrator**, **Gemini 4** và **Claude 5.5**.
 
 ---
 

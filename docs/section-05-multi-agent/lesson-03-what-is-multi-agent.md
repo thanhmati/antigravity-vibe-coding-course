@@ -14,7 +14,7 @@ Sau bài này, bạn sẽ:
 - ✅ Định nghĩa được **Multi-Agent System** và cách nó chia sẻ gánh nặng công việc
 - ✅ Biết chính xác **khi nào nên dùng Multi-Agent** vs khi nào Single Agent đã đủ
 - ✅ Nắm rõ **4 Multi-Agent Patterns phổ biến** trong phát triển phần mềm bằng AI
-- ✅ Hiểu cách Antigravity 2.0 áp dụng các pattern này vào thực tế
+- ✅ Hiểu cách **Google Antigravity** áp dụng các pattern này vào thực tế (Orchestrator, Subagents, Dynamic Workflows, `/swarm`, `/boost`, `/teamwork`)
 
 ---
 
@@ -51,7 +51,7 @@ Một Agent cố gắng làm tất cả mọi thứ thường giống như một
 
 ### 2.1 Ẩn dụ thực tế: Full-Stack Solo vs Engineering Team
 
-Để dễ hình dung khi giảng dạy, hãy giúp học viên so sánh hai mô hình làm việc sau:
+Để dễ hình dung, hãy so sánh hai mô hình làm việc sau:
 
 | Khía cạnh | 🧑‍💻 Mô hình Single Agent (Full-Stack Solo) | 👥 Mô hình Multi-Agent (Engineering Team) |
 |---|---|---|
@@ -85,10 +85,10 @@ graph TD
 
 ## 4. Bốn Multi-Agent Patterns phổ biến
 
-Trong kiến trúc phần mềm AI, có 4 mô hình phối hợp phổ biến giữa các Agent. Hãy giảng giải chi tiết từng mô hình dưới đây cho học viên:
+Trong kiến trúc phần mềm AI, có 4 mô hình phối hợp phổ biến giữa các Agent. Dưới đây là chi tiết từng mô hình:
 
 ### 4.1 Orchestrator-Worker (Người điều phối & Công nhân)
-Đây là pattern phổ biến nhất và cũng là **trọng tâm của Antigravity 2.0**.
+Đây là pattern phổ biến nhất và cũng là **nền tảng của Subagents (`invoke_subagent`) & `/swarm` trong Google Antigravity**.
 - **Orchestrator (Parent Agent):** Nhận goal lớn từ user, phân tích, lập kế hoạch (`implementation_plan.md`), sau đó tạo ra các worker chuyên biệt.
 - **Workers (Subagents):** Nhận task nhỏ từ Orchestrator, thực thi độc lập và trả kết quả về cho Orchestrator tổng hợp.
 
@@ -141,7 +141,7 @@ graph LR
 
 ### 4.4 Hierarchical (Đa tầng phân cấp)
 Tương tự như cấu trúc doanh nghiệp lớn. Parent Agent spawn Subagents, Subagents lại tiếp tục spawn Grandchild Agents nếu subtask vẫn quá phức tạp.
-- **Antigravity 2.0** hỗ trợ nesting lên tới **10 cấp độ** để giải quyết các siêu dự án một cách khoa học.
+- **Google Antigravity** hỗ trợ nesting lên tới **10 cấp độ** để giải quyết các siêu dự án một cách khoa học.
 
 ```mermaid
 graph TD
@@ -160,14 +160,25 @@ graph TD
 
 ---
 
-## 5. Kiến trúc Multi-Agent trong Antigravity 2.0
+## 5. Kiến trúc & Ma trận Chọn Công cụ Multi-Agent trong Antigravity (2026)
 
-Antigravity 2.0 được thiết kế quanh pattern **Orchestrator-Worker (Parent-Subagent)** để mang lại trải nghiệm Vibe Coding mượt mà nhất:
+Trong Antigravity hiện đại, bạn không chỉ có một công cụ duy nhất là `invoke_subagent`. Tuỳ độ rộng, độ khó và thời gian chạy của bài toán, hãy chọn đúng công cụ theo ma trận chuẩn dưới đây:
 
-1. **Parent Agent** đóng vai trò là kiến trúc sư trưởng. Nó luôn duy trì một bức tranh toàn cảnh về dự án thông qua hệ thống **Artifacts** (`implementation_plan.md`, `task.md`).
-2. Khi gặp task phức tạp, Parent Agent sẽ gọi tool `invoke_subagent` để ủy quyền.
-3. Mỗi **Subagent** hoạt động trong một môi trường cô lập, sở hữu một Context Window hoàn toàn mới và sạch sẽ, tập trung 100% sức mạng để giải quyết subtask được giao.
-4. Khi Subagent hoàn thành, nó cập nhật trạng thái vào `task.md` và trả kết quả về để Parent Agent nghiệm thu và trình lên cho bạn (User) phê duyệt.
+| Công cụ | Cách phối hợp | Phù hợp nhất cho | Môi trường | Gói hỗ trợ |
+|---|---|---|---|---|
+| **Single Agent** | 1 phiên tuần tự | Sửa nhanh, 1–2 file, hỏi đáp | Workspace hiện tại | Tất cả |
+| **Orchestrator** | Planner (`Neon`/`Carbon`/`Opus 5.5`) + Executor (`Hydrogen`/`Sonnet 5.5`) trong 1 lượt | Việc phát triển tính năng hằng ngày | Workspace hiện tại | Paid Pro, Ultra, Enterprise |
+| **Subagents (`invoke_subagent`)** | Parent giao việc con (`research`, `browser`, custom `.agents/agents/*.md`) | Ủy quyền 1–2 tác vụ phụ chạy nền (tìm code, test browser) | `inherit` / `branch` / `share` | Tất cả |
+| **Dynamic Workflows (`/run-workflow`)** | Agent tự viết script Python (`parallel()`, `pipeline()`) + JSON Schema | Chạy cùng 1 kiểm tra lên nhiều file, hoặc pipeline test→fix | `inherit` / `branch` / `share` | Tất cả |
+| **Swarm (`/swarm`)** | Coordinator chia cho nhiều worker đặt tên + `@verifier` trao đổi công khai trên **Shared Board** | Tác vụ rộng chia sạch theo file/module; cần phản biện & kiểm chứng chéo | Workspace chung hoặc bản sao riêng | Tất cả *(Preview)* |
+| **Boost (`/boost`)** | Pipeline suy luận sâu (`DeepCoder` / `DeepInvestigator`) tự thử → tự phá → tự sửa nhiều vòng | **Bug siêu khó, race condition, thuật toán**, refactor chặt | Subagent contexts cô lập | Gói trả phí |
+| **Teamwork (`/teamwork`)** | Phỏng vấn Phase 1 → `Sentinel` + `Project Orchestrator` + `Critic`/`Challenger`/`Auditor` | **Dự án nhiều ngày / nhiều milestone**, migration lớn, nghiên cứu sâu | Thư mục riêng `~/teamwork_projects/` | Gói trả phí |
+
+> 💡 **Quy tắc chọn trong 5 giây:**
+> - **Việc rộng chia theo file/module & cần phối hợp:** chọn **`/swarm`**
+> - **Cùng 1 thao tác quét hàng loạt file theo khuôn mẫu:** chọn **`/run-workflow`**
+> - **1 lỗi cực khoai / race condition / tối ưu thuật toán:** chọn **`/boost`**
+> - **Dự án nhiều milestone kéo dài hàng giờ / nhiều ngày:** chọn **`/teamwork`**
 
 ---
 
@@ -184,7 +195,7 @@ Antigravity 2.0 được thiết kế quanh pattern **Orchestrator-Worker (Paren
 
 ## ⏭️ Bài tiếp theo
 
-**[Bài 4: Trái tim của hệ thống: Subagents Spawning](lesson-04-subagents-spawning.md)** — Chúng ta sẽ đi sâu vào cơ chế hoạt động thực sự dưới nắp máy của Antigravity 2.0: Cách subagents được cách ly context, sự khác biệt giữa Local Mode và New Worktree Mode, và cách giám sát qua `/agents` panel.
+**[Bài 4: Trái tim của hệ thống: Subagents Spawning](lesson-04-subagents-spawning.md)** — Chúng ta sẽ đi sâu vào cơ chế hoạt động thực sự dưới nắp máy của Google Antigravity: Cách subagents được cách ly context, built-in vs custom subagents, sự khác biệt giữa Local Mode và Worktree Mode, và cách giám sát qua Overview Panel / `/agents`.
 
 ---
 

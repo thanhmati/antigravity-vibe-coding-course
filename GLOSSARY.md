@@ -1,146 +1,200 @@
 # 📖 Glossary — Thuật Ngữ Khóa Học
 
-> Bảng thuật ngữ alphabetical cho tất cả khái niệm kỹ thuật trong khóa học.
+> Bảng thuật ngữ alphabetical cho tất cả khái niệm kỹ thuật & AI Agent (cập nhật chuẩn Google Antigravity 11/2026).
 
 ---
 
 ## A
 
+### A2A (Agent2Agent Protocol)
+Giao thức mở cho phép các **AI Agent độc lập** (khác hệ thống, khác nền tảng) giao tiếp và phối hợp công việc với nhau.
+
+### ACP (Agent Client Protocol)
+Giao thức chuẩn kết nối giữa **Editor / IDE** (Zed, JetBrains, Android Studio, Xcode...) với **Coding Agent** (tương tự vai trò của LSP cho ngôn ngữ lập trình). Chạy qua lệnh `agy acp`.
+
 ### Agent (AI Agent)
-Hệ thống AI có khả năng **tự suy nghĩ, lập kế hoạch và hành động** để hoàn thành task. Khác với AI truyền thống chỉ trả lời câu hỏi, Agent có thể gọi tools, đọc/ghi files, và tương tác với hệ thống ngoài.
+Hệ thống AI kết hợp **LLM (bộ não suy luận)** với **Tools (đọc/ghi file, terminal, browser, MCP)** để tự lập kế hoạch, hành động, quan sát kết quả và tự sửa sai cho đến khi đạt mục tiêu.
 
-### Agent Skills
-Các khả năng mở rộng cho AI Agent — như plugins. Ví dụ: `stitch-design`, `react-components`, `enhance-prompt`. Agent Skills cho phép Agent thực hiện các task chuyên biệt.
-
-### Agentic AI
-Paradigm AI mới trong đó AI **chủ động hành động** thay vì chỉ phản hồi passive. Agent tự lập kế hoạch, phân rã task, và thực thi multi-step workflows.
-
-### Antigravity (Google Antigravity)
-Nền tảng/IDE của Google cho phép build AI App và AI Agent. Tích hợp LLM, MCP, Agent Skills trong một môi trường development thống nhất.
-
-### ARCHITECTURE.md
-File mô tả kiến trúc hệ thống dự án. Giúp AI Agent hiểu cấu trúc code mà không cần scan toàn bộ source — tiết kiệm token.
+### Agent Skills (`agentskills.io`)
+Chuẩn mở đóng gói quy trình & kỹ năng chuyên biệt thành thư mục (`<skill>/SKILL.md` + `scripts/`, `examples/`, `resources/`). Sử dụng cơ chế **Progressive Disclosure** (nạp tên + mô tả trước, đọc nội dung khi cần) và gọi trực tiếp bằng `/<skill-name>`. Thay thế cho Legacy Markdown Workflows.
 
 ### AGENTS.md
-File "luật chơi" cho AI Agent — chứa convention, tech stack, do's & don'ts. Agent đọc file này để hiểu dự án ngay lập tức.
+File quy chuẩn dự án (chuẩn mở AAIF) đặt ở root, **không dùng YAML frontmatter**, luôn bật (`always_on`). Chứa tech stack, cấu trúc thư mục, conventions và Do's/Don'ts. Nên giữ ngắn gọn (<150 dòng).
+
+### Antigravity (Google Antigravity)
+Nền tảng AI Agent đa bề mặt của Google gồm **4 Surfaces** dùng chung một Agent Harness: **Antigravity App** (*Software Engineering* & *Knowledge Work* layouts), **Antigravity CLI (`agy`)**, **IDE Extensions**, và **Antigravity Python SDK**.
+
+### ARCHITECTURE.md
+File mô tả bản đồ kiến trúc hệ thống, luồng dữ liệu và cấu trúc thư mục, giúp AI Agent nắm tổng quan dự án mà không cần scan toàn bộ source code.
+
+### Automations (`/automation`)
+Tác vụ nền định kỳ cấu hình qua `sidecar.json` + `agentapi`, chạy liên tục ngay cả khi bạn đã đóng cuộc trò chuyện (khác với `/schedule` chỉ sống trong phiên hiện tại).
+
+---
+
+## B
+
+### Boost (`/boost`)
+Lệnh (trên gói trả phí) kích hoạt pipeline suy luận sâu đa vòng (`DeepCoder` / `DeepInvestigator`) để xử lý bug khó, race condition hoặc tối ưu thuật toán bằng cách thử → phản biện/phá → sửa → kiểm chứng độc lập.
+
+### Built-in Browser
+Trình duyệt tích hợp ngay trong Side Panel của Antigravity App (`v2.30.0+` cho tài khoản cá nhân) — không cần cài Chrome rời, hỗ trợ chạy nhiều tab song song, cách ly `localhost` theo port, tự che trang đăng nhập/thanh toán và nút **Stop** để người dùng giành quyền điều khiển.
 
 ---
 
 ## C
 
+### Context Compaction (`/compact`)
+Kỹ thuật nén lịch sử hội thoại dài thành **Checkpoint có cấu trúc** (giữ quyết định, file paths, lỗi đã sửa, subagents & artifacts) ngay trong Antigravity bằng `/compact [focus]` (hỗ trợ cả *compact and stop* và *compact and continue*).
+
 ### Context Engineering
-Kỹ thuật **thiết kế, quản lý và tối ưu toàn bộ thông tin** mà AI Agent nhận được. Bao trùm Prompt Engineering — không chỉ viết prompt hay mà thiết kế cả hệ thống context (instructions, tools, memory, retrieval, state).
+Kỹ thuật thiết kế, quản lý và tối ưu **toàn bộ môi trường thông tin** mà AI Agent nhận được (Instructions, Tools, Memory, Retrieval, State) để Agent làm việc chính xác, ổn định và tiết kiệm tài nguyên.
 
 ### Context Window
-Giới hạn lượng thông tin AI model có thể "nhìn thấy" tại 1 thời điểm. Giống như RAM: có giới hạn, khi đầy thì thông tin cũ bị mất. Thường 128K – 1M tokens tùy model.
+Giới hạn lượng thông tin (tokens) mà AI model có thể xử lý tại một thời điểm — giống như RAM của máy tính (VD: lên tới 512K tokens trên Gemini 4 Neon).
 
-### Context Compaction
-Kỹ thuật "nén" conversation dài bằng cách yêu cầu Agent tóm tắt. Summary này được dùng làm input cho phiên tiếp theo, tiết kiệm token đáng kể.
-
-### Context Rot
-Hiện tượng thông tin cũ/sai trong conversation dài gây nhầm lẫn cho Agent. Ví dụ: đổi từ Tailwind sang CSS Modules nhưng Agent vẫn sinh Tailwind code.
+### Context Rot / Context Poisoning
+Hiện tượng thông tin cũ, sai hoặc mâu thuẫn tích tụ trong hội thoại dài khiến Agent bị nhiễu, lặp lại lỗi cũ. Xử lý bằng **Revert (`/rewind`)**, **Fork**, hoặc **Context Quarantine** (mở phiên mới với bản tóm tắt sạch).
 
 ---
 
 ## D
 
-### Design System
-Tập hợp các quy tắc thiết kế nhất quán: màu sắc, typography, spacing, components. Được tạo trên Stitch và document trong `DESIGN.md`.
-
 ### DESIGN.md
-File mô tả design system bằng ngôn ngữ tự nhiên. Được tạo bởi skill `design-md`, giúp AI Agent hiểu và maintain UI consistency.
+File mô tả **Design System** bằng ngôn ngữ tự nhiên (bảng màu, typography, glassmorphism tokens, spacing, responsive breakpoints), thường được trích xuất sau khi chốt prototype với `/generative_ui` (hoặc từ Figma/Canva).
+
+### Dynamic Workflows (`/run-workflow`)
+Hệ thống workflow thế hệ mới của Antigravity: Agent tự viết và chạy một kịch bản Python điều phối nhiều agent qua `phase()`, `agent()`, `parallel()`, `pipeline()`, `trajectory()` với đầu ra chuẩn **JSON Schema**.
+
+---
+
+## G
+
+### Generative UI (`/generative_ui`)
+Lệnh tích hợp trong Antigravity App cho phép Agent dựng ngay một widget/prototype HTML tương tác (biểu đồ, sơ đồ luồng, UI mockup bấm thử được) hiển thị inline trong chat hoặc standalone ở Side Panel.
+
+### Google Developer Knowledge MCP
+MCP Server chính thức của Google cho phép Agent tra cứu tài liệu mới nhất của Google Cloud, Gemini, Firebase, Android, Flutter, Web và Antigravity Docs để tránh bịa đặt API cũ.
 
 ---
 
 ## H
 
 ### Hallucination
-Khi AI "bịa" thông tin không có thật — tự tạo file, function, hoặc API không tồn tại. Thường xảy ra khi thiếu context hoặc context window bị đầy.
+Hiện tượng AI "bịa" tên file, hàm, thư viện hoặc API không tồn tại — thường do thiếu ngữ cảnh chuẩn (khắc phục bằng grounding vào file thật hoặc MCP tài liệu như Google Developer Knowledge / Context7).
 
 ### Handoff Document
-File bàn giao giữa các phiên làm việc (`handoff.md`). Chứa: đã làm gì, đang dở gì, blockers, next steps. Giúp Agent tiếp tục từ nơi dừng lại.
+File bàn giao (`handoff.md`) ghi lại trạng thái hoàn thành, việc đang dở, quyết định kỹ thuật và bước tiếp theo để Agent trong phiên mới tiếp tục liền mạch.
+
+### Harness Engineering
+Thực tiễn thiết kế "bộ khung kiểm chứng & an toàn" bao quanh LLM (linters, typecheck, unit tests, `/browser`, hooks, sandbox) vì chất lượng Agent phụ thuộc mạnh vào khung này hơn là câu chữ prompt đơn lẻ.
+
+### Hooks (`hooks.json`)
+Các script tất định chạy tại các điểm vòng đời của Agent (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop`) để tự động lint, kiểm tra bảo mật hoặc chặn lệnh nguy hiểm.
+
+---
+
+## I
+
+### Indirect Prompt Injection
+Kỹ thuật tấn công giấu câu lệnh độc hại bên trong dữ liệu bên ngoài (trang web, GitHub Issue, README, email) để đánh lừa AI Agent khi nó đọc vào.
 
 ---
 
 ## K
 
 ### Knowledge Items (KI)
-Bộ nhớ dài hạn của Antigravity, tồn tại xuyên conversations. Chứa kiến thức đã được distill: architecture patterns, deployment flows, coding conventions.
+Tri thức dài hạn được Antigravity chắt lọc và lưu trữ cục bộ (`~/.gemini/antigravity/`) xuyên suốt các cuộc trò chuyện.
+
+### Knowledge Work Layout
+Chế độ giao diện trong Antigravity App (`v2.30.0+`) tối ưu cho **Non-Developer** (PM, Researcher, Marketer, Designer) tập trung vào hội thoại, tài liệu, Artifacts và thư mục làm việc mà không cần thao tác Git worktree.
 
 ---
 
 ## L
 
-### LLM (Large Language Model)
-Mô hình ngôn ngữ lớn — "bộ não" của AI Agent. Ví dụ: Gemini, Claude, GPT. LLM xử lý text input và sinh text output.
+### Lazy vs Eager MCP Loading
+Cơ chế tối ưu token mặc định của Antigravity: schema của MCP tools được lưu ra đĩa và nạp **theo nhu cầu (Lazy)** qua `call_mcp_tool`, thay vì nhồi hết vào System Prompt trừ các tool đánh dấu `"eager": true`.
+
+### `/learn`
+Slash command giúp Agent phân tích các chỗ bạn vừa chỉnh sửa trong cuộc trò chuyện và tự động đề xuất lưu thành **Rule** hoặc **Skill** (`learning_proposal.md`) cho các phiên sau.
 
 ---
 
 ## M
 
-### MCP (Model Context Protocol)
-Protocol chuẩn để kết nối AI Agent với hệ thống ngoài (API, database, tools). Giống USB cho AI — một chuẩn kết nối thống nhất.
+### Marketplace & Plugins (`plugin.json`)
+Kho cài đặt 1-click trên Antigravity App & CLI (`agy plugin install`) đóng gói 5 thành phần vào 1 đơn vị: **Skills + MCP Servers + Custom Agents + Rules + Lifecycle Hooks**.
 
-### MCP Server
-Server cung cấp capabilities cho AI Agent qua MCP protocol. Ví dụ: **Stitch MCP** (thiết kế UI), **GitHub MCP** (quản lý git).
+### MCP (Model Context Protocol)
+Giao thức chuẩn mở (AAIF) kết nối AI Agent với công cụ & dữ liệu bên ngoài (Database, GitHub, Google Workspace, Cloud) qua `stdio` hoặc **Streamable HTTP (`serverUrl`)**.
+
+### MCP Apps (`ui://`, SEP-1865)
+Mở rộng của MCP cho phép tool trả về giao diện HTML tương tác hiển thị trực tiếp inline trong chat, Side Panel (`aux_pane`), toàn màn hình (`global`), hoặc Custom File Viewer trong Antigravity App (`v2.34.0+`).
 
 ### Multi-Agent System
-Hệ thống gồm nhiều AI Agent phối hợp với nhau. Mỗi agent chuyên 1 việc, Orchestrator điều phối workflow.
+Hệ thống gồm nhiều AI Agent chuyên biệt phối hợp giải quyết bài toán lớn qua `Orchestrator`, `Subagents`, `/run-workflow`, `/swarm`, `/boost`, hoặc `/teamwork`.
 
 ---
 
 ## O
 
 ### Orchestrator
-Agent đặc biệt trong Multi-Agent System có nhiệm vụ **điều phối** các agent khác: phân công task, thu thập kết quả, quản lý workflow.
+Chế độ model trong Antigravity tự động ghép cặp **Planner Model** (như `Gemini 4 Neon` / `Carbon` / `Claude Opus 5.5`) với **Executor Model** (như `Gemini 4 Hydrogen` / `Claude Sonnet 5.5`) chuyển quyền qua lại trong cùng 1 lượt chạy.
 
 ---
 
 ## P
 
-### Planner (Agent)
-Agent chuyên **phân rã task** thành các bước nhỏ, xác định dependency, và phân công cho đúng agent.
+### Permission Engine (`Deny > Ask > Allow`)
+Hệ thống phân quyền chi tiết của Antigravity kiểm soát `read_file`, `write_file`, `command`, `read_url`, `execute_url`, `download_url`, `mcp` cùng 4 preset (**Request Review**, **Default**, **Auto**, **Turbo**).
 
 ### Prompt Engineering
-Kỹ thuật viết câu lệnh (prompt) để AI cho kết quả tốt. Là 1 phần nhỏ của Context Engineering.
+Kỹ thuật viết chỉ thị rõ ràng cho AI Agent gồm **Goal, Scope & Inputs, Constraints, Verification**.
 
 ---
 
 ## R
 
+### Remote Agents & Remote Control
+- **Remote Agents:** Chạy Agent trên hạ tầng cloud của Google (`antigravity.google.com`) ngay cả khi tắt máy cá nhân.
+- **Remote Control:** Điều khiển phiên Antigravity App / CLI đang chạy trên máy cá nhân từ điện thoại hoặc trình duyệt bất kỳ.
+
 ### Rules
-Cấu hình trong Antigravity kiểm soát hành vi Agent: coding convention, output format, constraints. Được áp dụng tự động cho mọi conversation.
+Chỉ thị bền vững đặt trong `AGENTS.md` / `GEMINI.md` (không frontmatter, luôn bật) hoặc `.agents/rules/*.md` (YAML frontmatter với 4 trigger: `always_on`, `model_decision`, `glob`, `manual`; ngân sách tổng 20,000 tokens).
 
 ---
 
 ## S
 
-### Stitch (Google Stitch)
-Công cụ AI-powered design của Google. Kết nối với Antigravity qua MCP để thiết kế UI, tạo design system, sinh React components.
+### Side Question (`/btw`)
+Lệnh rẽ nhánh hỏi nhanh câu hỏi phụ (chỉ-đọc) trong tab/thẻ riêng mà không làm bẩn lịch sử cuộc trò chuyện chính.
 
-### Stitch Skills
-Agent Skills chuyên biệt cho Stitch: `stitch-design`, `stitch-loop`, `enhance-prompt`, `design-md`, `react-components`.
+### Spec-Driven Development (SDD)
+Phương pháp phát triển phần mềm bằng AI lấy **Executable Spec** (PRD + EARS + Acceptance Criteria kiểm thử được) làm hợp đồng gốc trước khi sinh code.
+
+### Swarm (`/swarm`)
+Chế độ điều phối nhiều worker đặt tên (kèm `@verifier` và `@monitor`) làm việc song song và giao tiếp công khai trên một **Shared Message Board**; worker rảnh tự ngủ không tốn token.
 
 ---
 
 ## T
 
+### Teamwork (`/teamwork`)
+Hệ thống đội ngũ Multi-Agent cho dự án nhiều ngày/nhiều milestone gồm Scoping Interview (chọn Integrity Mode `development`/`demo`/`benchmark`), `Sentinel`, `Project Orchestrator`, `Critic`, `Challenger`, `Auditor`, `Success Auditor`.
+
+### Terminal Sandbox
+Cơ chế cô lập lệnh shell ở cấp hệ điều hành (`sandbox-exec` trên macOS, Kernel Namespaces trên Linux, AppContainer trên Windows) giúp chặn đọc `.env`/`~/.ssh` và chặn kết nối mạng mặc định.
+
 ### Token
-Đơn vị nhỏ nhất AI model xử lý. ~1 token ≈ 4 ký tự tiếng Anh, ~1-2 ký tự tiếng Việt. Token = đơn vị chi phí — nhiều token = tốn tiền hơn.
+Đơn vị dữ liệu nhỏ nhất AI xử lý (~4 ký tự tiếng Anh, ~1–2 ký tự tiếng Việt), ảnh hưởng trực tiếp tới chi phí, tốc độ và Context Window.
 
 ---
 
 ## V
 
 ### Vibe Coding
-Phương pháp lập trình mô tả ý tưởng bằng ngôn ngữ tự nhiên, AI Agent thực thi. Được đặt tên bởi Andrej Karpathy. Developer = Product Manager, AI = Developer.
-
----
-
-## W
-
-### Workflows
-Chuỗi các bước được định nghĩa trước để Agent tự động thực thi. Biến quy trình thủ công thành automation.
+Phương pháp xây dựng ứng dụng bằng mô tả ý tưởng và đặc tả tự nhiên để AI Agent thực thi — nay kết hợp chặt chẽ với **Spec-Driven Development**, **`DESIGN.md`**, và **3-Layer Verification** để đạt chuẩn Production.
 
 ---
 

@@ -6,19 +6,19 @@
   <img src="https://img.shields.io/badge/Target-Dành_cho_cả_Non--Developer-brightgreen?style=for-the-badge" alt="Target" />
 </p>
 
-> **Bàii học duy nhất chuẩn bị toàn bộ "đồ nghề" để bạn tự tin bước vào hành trình Vibe Coding mà không cần biết viết code trước đó.**
+> **Bài học duy nhất chuẩn bị toàn bộ "đồ nghề" để bạn tự tin bước vào hành trình Vibe Coding & Agentic Work mà không cần biết viết code trước đó.**
 
 ---
 
 ## 🧭 Bức Tranh Tổng Thể: Tại Sao Cần 4 Công Cụ Này?
 
-Khi làm quen với **Vibe Coding**, bạn không cần tự tay viết từng dòng code. Bạn giữ vai trò **Kiến trúc sư trưởng / Giám đốc sản phẩm**: đưa ra ý tưởng và đánh giá kết quả, còn **AI Agent** sẽ là **đội ngũ kỹ sư thi công**.
+Khi làm quen với **Vibe Coding** hay dùng **AI Agent cho công việc tri thức (Knowledge Work)**, bạn không cần tự tay viết từng dòng code. Bạn giữ vai trò **Kiến trúc sư trưởng / Giám đốc sản phẩm**: đưa ra ý tưởng và đánh giá kết quả, còn **AI Agent** sẽ là **đội ngũ kỹ sư thi công**.
 
 Để đội ngũ kỹ sư AI có thể làm việc ngay trên máy tính của bạn, chúng ta cần một "nhà xưởng" gồm 4 công cụ thiết yếu:
 
 ```mermaid
 graph LR
-    A["🧠 Antigravity IDE\n(Văn phòng kiến trúc sư AI)"] -->|Tạo mã nguồn| B["⚡ Node.js & NPM\n(Động cơ chạy thử website)"]
+    A["🧠 Google Antigravity\n(App & CLI — Văn phòng AI Agent)"] -->|Tạo mã nguồn| B["⚡ Node.js & NPM\n(Động cơ chạy thử website)"]
     A -->|Lưu tiến độ| C["⏱️ Git\n(Nút Save Game trên máy)"]
     C -->|Đồng bộ lên mây| D["☁️ GitHub\n(Kho lưu trữ & đưa web lên mạng)"]
 
@@ -28,25 +28,26 @@ graph LR
     style D fill:#24292e,stroke:#1b1f23,color:#fff
 ```
 
-| #     | Công cụ             | Vai trò thực tế                                              | Ẩn dụ dễ hiểu cho Non-Dev               |
-| ----- | ------------------- | ------------------------------------------------------------ | --------------------------------------- |
-| **1** | **Antigravity IDE** | Nơi giao tiếp với AI, xem code, AI tự đọc/sửa file trực tiếp | **Văn phòng kiến trúc sư thông minh**   |
-| **2** | **Node.js & NPM**   | Chạy thử nghiệm website ngay trên máy tính cá nhân           | **Động cơ nổ & Siêu thị phụ tùng Lego** |
-| **3** | **Git**             | Lưu lại từng mốc lịch sử, quay lui khi AI làm lỗi            | **Nút Save Game thần thánh**            |
-| **4** | **GitHub**          | Lưu trữ trên đám mây, kết nối đưa web lên Internet           | **Google Drive & Showroom toàn cầu**    |
+| #     | Công cụ                   | Vai trò thực tế                                              | Ẩn dụ dễ hiểu cho Non-Dev               |
+| ----- | ------------------------- | ------------------------------------------------------------ | --------------------------------------- |
+| **1** | **Google Antigravity App**| Ứng dụng trung tâm giao tiếp với AI, xem Built-in Browser, Artifacts & diff | **Văn phòng kiến trúc sư thông minh**   |
+| **2** | **Node.js & NPM**         | Chạy thử nghiệm website ngay trên máy tính cá nhân           | **Động cơ nổ & Siêu thị phụ tùng Lego** |
+| **3** | **Git**                   | Lưu lại từng mốc lịch sử, quay lui khi AI làm lỗi            | **Nút Save Game thần thánh**            |
+| **4** | **GitHub**                | Lưu trữ trên đám mây, kết nối đưa web lên Internet           | **Google Drive & Showroom toàn cầu**    |
 
 ---
 
-## 1. Google Antigravity App & Antigravity IDE
+## 1. Google Antigravity App (và CLI / IDE Extension)
 
 <div align="center">
-  <img src="images/antigravity-ide.png" alt="Google Antigravity IDE" width="80%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
+  <img src="images/antigravity-ide.png" alt="Google Antigravity App & IDE" width="80%" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
 </div>
 
 ### 🎯 Tại sao bạn cần công cụ này?
 
-- **Khác biệt hoàn toàn với ChatGPT/Claude trên web:** Thay vì bạn phải copy-paste code qua lại hàng chục lần và tự sửa lỗi, Antigravity là môi trường làm việc tích hợp (Agent-First IDE).
-- AI Agent trong Antigravity có "tay và chân": tự tạo file, tự sửa code trực tiếp trên máy của bạn, tự đọc tài liệu dự án và tự chạy lệnh kiểm tra lỗi trước khi bạn kịp nhận ra.
+- **Khác biệt hoàn toàn với ChatGPT/Claude trên web:** Thay vì bạn phải copy-paste code hay văn bản qua lại hàng chục lần, Antigravity là nền tảng **Agent-First** hoàn chỉnh.
+- AI Agent trong Antigravity có "tay, mắt và chân": tự tạo file, tự sửa code/tài liệu trực tiếp trên máy của bạn, có **Built-in Browser** để tự mở xem trang web nó vừa làm, và chạy lệnh kiểm tra lỗi trong **Terminal Sandbox** an toàn.
+- **Thân thiện với cả Non-Developer:** Khi mở lần đầu, bạn có thể chọn **Knowledge Work** (nếu làm nội dung, nghiên cứu, quản lý dự án, sản phẩm) hoặc **Software Engineering** (nếu viết code/build app) — cả hai đều dùng chung sức mạnh AI Agent.
 
 ### 📥 Link tải chính thức
 
@@ -54,9 +55,11 @@ graph LR
 
 ### ⚡ Hướng dẫn cài đặt nhanh:
 
-- **macOS:** Tải file `.dmg` → Kéo biểu tượng Antigravity vào thư mục **Applications** → Mở app (chọn _Open_ nếu máy hỏi xác nhận bảo mật).
-- **Windows:** Tải file `.exe` → Nhấp đúp mở bộ cài → Chọn _Yes_ khi Windows hỏi quyền Admin → Chờ vài giây để hoàn tất.
-- **Kích hoạt tài khoản:** Bấm **Sign in with Google** trên màn hình mở đầu → Đăng nhập tài khoản Google của bạn trên trình duyệt → Quay lại IDE để bắt đầu sử dụng.
+- **macOS (13 Ventura+):** Tải file `.dmg` (Apple Silicon hoặc Intel) → Kéo biểu tượng **Antigravity** vào thư mục **Applications** → Mở app (chọn _Replace_ nếu nâng cấp bản cũ).
+- **Windows (10 64-bit / 11):** Tải file `.exe` → Nhấp đúp mở bộ cài → Làm theo hướng dẫn Setup Wizard.
+- **Linux / Googlebook OS:** Có gói `.tar.gz` (Ubuntu 20+, Debian 10+, Fedora 36+) và bản trên Google Play cho Googlebook.
+- **Kích hoạt tài khoản:** Bấm **Sign in with Google** → Chọn vai trò công việc (**Software Engineering**, **Knowledge Work**, **Design**, ...) → Xác nhận điều khoản để bắt đầu!
+- *(Tùy chọn cho người thích dùng Terminal)*: Bạn có thể cài thêm **Antigravity CLI (`agy`)** bằng 1 dòng lệnh ở Section 1 (Bài 1.4).
 
 ---
 
@@ -87,7 +90,7 @@ graph LR
   node -v
   npm -v
   ```
-  _(Kết quả hiện ra số phiên bản dạng `v20.x.x` và `10.x.x` là thành công!)_
+  _(Kết quả hiện ra số phiên bản dạng `v24.x.x` hoặc `v26.x.x` — bản LTS hiện hành — và `11.x.x` / `10.x.x` là thành công! Lưu ý: Node.js v20 đã hết hạn hỗ trợ EOL, nên hãy dùng v24 LTS hoặc v26 LTS trở lên.)_
 
 ---
 
@@ -146,18 +149,18 @@ graph LR
 
 ## 5. Kiểm Tra Toàn Diện Trong 1 Dòng Lệnh
 
-Mở Terminal tích hợp trong **Antigravity IDE** bằng phím tắt `Ctrl + ~` (Windows) hoặc `Cmd + ~` (macOS), sau đó dán dòng lệnh sau và nhấn **Enter**:
+Mở Terminal tích hợp trong **Antigravity App** bằng phím tắt `Ctrl + J` (Windows/Linux) hoặc `Cmd + J` (macOS) — hoặc nhấn `+` ở Side Panel chọn **Terminal** (`Ctrl + ~` / `Cmd + ~` nếu dùng Antigravity IDE), sau đó dán dòng lệnh sau và nhấn **Enter**:
 
 ```bash
 echo "1. Node: $(node -v)" && echo "2. NPM: $(npm -v)" && echo "3. Git: $(git --version)" && echo "4. User: $(git config user.name)"
 ```
 
-**Kết quả hiển thị đạt chuẩn:**
+**Kết quả hiển thị đạt chuẩn (minh hoạ với Node LTS hiện hành):**
 
 ```text
-1. Node: v20.18.0
-2. NPM: 10.8.2
-3. Git: git version 2.45.2
+1. Node: v24.x.x (hoặc v26.x.x)
+2. NPM: 11.x.x
+3. Git: git version 2.47+
 4. User: Họ và Tên Của Bạn
 ```
 
@@ -176,7 +179,7 @@ graph TD
 ## 💡 Cẩm Nang Xử Lý 2 Sự Cố Thường Gặp Của Người Mới
 
 1. **Lỗi `command not found: node` hoặc `'node' is not recognized`:**  
-   _Cách sửa:_ Đừng lo lắng! Hãy tắt hoàn toàn cửa sổ Terminal hoặc tắt Antigravity IDE đi rồi mở lại. Máy tính cần mở phiên làm việc mới để cập nhật danh sách phần mềm vừa cài.
+   _Cách sửa:_ Đừng lo lắng! Hãy tắt hoàn toàn cửa sổ Terminal hoặc tắt Antigravity App/IDE đi rồi mở lại. Máy tính cần mở phiên làm việc mới để cập nhật danh sách phần mềm vừa cài.
 2. **Lỗi chữ đỏ trên Windows PowerShell (`running scripts is disabled`):**  
    _Cách sửa:_ Bấm phím Windows, tìm `PowerShell` → Chuột phải chọn _Run as Administrator_ → Dán lệnh sau rồi gõ `Y`:
    ```powershell

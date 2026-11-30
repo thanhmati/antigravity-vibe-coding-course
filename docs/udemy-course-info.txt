@@ -1,295 +1,290 @@
 Course Title: Google Antigravity: Xây dựng AI Agent, AI App & Vibe Coding
-Course subtitle: Vibe Coding and Agentic Workflow: Build AI Apps nhanh, scalable and production-ready
+Course subtitle: Spec-Driven Vibe Coding & Agentic Workflow: Build AI Apps nhanh, an toàn và production-ready (Cho cả Non-Developer & Developer)
 Course description:
-Khóa học này giúp bạn hiểu và xây dựng AI Agent thực chiến – không chỉ dừng ở lý thuyết, mà đi từ mindset đến triển khai production.
+Khóa học này giúp bạn hiểu và làm chủ hệ sinh thái Google Antigravity (App, CLI agy, IDE Extensions, SDK) để xây dựng AI Agent & AI App thực chiến – phù hợp cho cả người KHÔNG biết lập trình (Non-Developer / Knowledge Worker) lẫn Developer muốn đi từ tư duy đến triển khai production.
 
 Bạn sẽ bắt đầu từ:
 
-Hiểu AI Agent là gì và sự khác biệt với AI truyền thống
+Hiểu AI Agent Loop 5 bước và sự khác biệt với Chatbot truyền thống
 
-Làm quen với Google Antigravity – nền tảng mới để build AI App
+Làm chủ Google Antigravity đa bề mặt: Antigravity App (Software Engineering & Knowledge Work), CLI (agy), IDE Extensions + ACP, và Python SDK
 
-Nắm được cách Agent suy nghĩ, ra quyết định và hành động
+Hiểu rõ Pricing, AI Credits và cài đặt môi trường hoàn chỉnh từ con số 0
 
 Sau đó bạn sẽ đi sâu vào:
 
-Model selection (Gemini, Claude, GPT-OSS)
+Model thế hệ mới (Gemini 4 Neon / Carbon / Hydrogen, Claude 5.5) và chế độ Orchestrator
 
-Rules & Constraints để kiểm soát hành vi Agent
+Permission Presets, Terminal Sandbox & Bảo mật AI Agent
 
-Workflows để tự động hóa quy trình
+Rules (AGENTS.md & .agents/rules/) và tự động rút kinh nghiệm với /learn
 
-Agent Skills để kết nối API, database, hệ thống thực
+Agent Skills chuẩn mở (agentskills.io), Marketplace Plugins & Dynamic Workflows (/run-workflow)
 
 Tiếp theo là các phần nâng cao:
 
-Prompt Engineering cho AI Agents
+Prompt Engineering & Verification Harness (chống Prompt Injection, kiểm chứng 3 lớp)
 
-Debug & tối ưu prompt
+Context Engineering hiện đại (/compact, /btw, /context, @-mentions, Quote, Knowledge Items, Lazy MCP)
 
-Context Engineering cho AI Agents
+Multi-Agent Systems & Orchestration (Subagents, /swarm với Shared Message Board & @verifier, /boost, /teamwork)
 
-Multi-Agent Systems & Orchestration
-
-Thiết kế Planner & Orchestrator
-
-Tự động hóa các tác vụ với /schedule
+Tự động hoá với /plan /grill-me, /goal, Built-in Browser (/browser), /schedule & /automation (Sidecars)
 
 Cuối cùng, bạn sẽ học cách:
 
-Kết nối AI Agent với hệ thống ngoài qua MCP (Model Context Protocol)
+Kết nối AI Agent với thế giới ngoài qua MCP (Streamable HTTP, OAuth CIMD), ACP, A2A, MCP Apps (ui://), Google Developer Knowledge MCP & Lifecycle Hooks (hooks.json)
 
-Build workflow thực tế với MCP + Google Stitch
+Thiết kế giao diện nhanh và nhất quán với /generative_ui + DESIGN.md + Built-in Browser
 
-Setup môi trường production-ready
+Thực hành 2 dự án hoàn chỉnh: VibeSpace Studio (React + Vite + Vercel + Node.js + Supabase + Remote Control) & Game 3D Endless Runner bằng /swarm
 
 Sau khóa học, bạn có thể:
 
-Build AI Agent cho sản phẩm thật
+Tự xây dựng Web App, Interactive Tool & AI Workflow mà không bị phụ thuộc vòng lặp copy-paste
 
-Tự động hóa workflow dev/business
+Điều phối đội ngũ Multi-Agent kiểm chứng chéo an toàn
 
-Thiết kế hệ thống multi-agent phức tạp
+Triển khai sản phẩm thật lên Production (Vercel, Supabase) và quản trị từ xa qua Remote Agents / Remote Control
 
 Điểm đặc biệt của khóa học
 
-Tập trung vào Agent Engineering thay vì AI theory chung chung
+Bám sát Google Antigravity mới nhất (11/2026) và các chuẩn mực AI Agent Engineering quốc tế
 
-Hướng dẫn theo real-world use cases (không chỉ demo)
+Thân thiện với cả Non-Developer (Knowledge Work, /generative_ui, Google Workspace) lẫn Developer (Hooks, Sandbox, CI/CD, ACP)
 
-Áp dụng trực tiếp vào developer workflow & production systems
-
-Kết hợp nhiều công nghệ mới: Antigravity, MCP, Multi-Agent
-
+Áp dụng Spec-Driven Development & 3-Layer Verification thay vì vibe coding cảm tính dễ lỗi
 
 What is primarily taught in your course?
-- Google Antigravity
-- Vibe Coding
-- AI Agents & Agentic AI
+- Google Antigravity (App, CLI, IDE Extensions)
+- Spec-Driven Vibe Coding & AI App Development
+- AI Agents, Multi-Agent (/swarm) & MCP
 
 What will students learn in your course?
-Hiểu AI Agent & Agentic AI mindset (how agents reason, plan, act)
-Setup & build AI App với Google Antigravity từ A–Z
-Làm chủ Core Concepts: Model, Rules, Workflows, Agent Skills
-Chọn & sử dụng LLM (Gemini, Claude, GPT, OSS) đúng use case
-Xây dựng Workflows automation & tích hợp API, database
-Thiết kế Prompt Engineering + debug & optimize output
-Phát triển Multi-Agent Systems (Orchestrator, Planner, /goal, /schedule)
-Kết nối hệ thống qua MCP (Model Context Protocol)
-Build real-world AI workflows với MCP + Google Stitch
-Context Engineering – Giúp AI Agent "Nhớ" & Tối Ưu Token
-Vibe Coding Dự Án Thực Tế – Từ Ý Tưởng Đến Sản Phẩm
+Hiểu AI Agent Loop & tư duy Agentic AI cho cả Non-Developer và Developer
+Làm chủ 4 Surfaces của Google Antigravity (App SE/Knowledge Work, CLI agy, IDE Extensions + ACP, SDK)
+Chọn đúng Model (Gemini 4 Neon/Carbon/Hydrogen, Claude 5.5) & sử dụng Orchestrator
+Thiết lập an toàn với Permissions (Deny > Ask > Allow), Terminal Sandbox & Lifecycle Hooks (hooks.json)
+Làm chủ Rules (AGENTS.md), Agent Skills (agentskills.io), Marketplace Plugins & Dynamic Workflows (/run-workflow)
+Thiết kế Prompt 4 phần, chống Prompt Injection & kiểm chứng 3 lớp (tsc, unit test, /browser)
+Tối ưu Context & Token với Context Documents, /compact, /btw, /context, /learn & Lazy MCP
+Điều phối Multi-Agent thực chiến với Subagents, /swarm, /boost, /teamwork, /schedule & /automation
+Kết nối MCP (GitHub, Supabase, Google Developer Knowledge, Google Workspace) & MCP Apps (ui://)
+Thiết kế UI & xây dựng 2 dự án hoàn chỉnh: VibeSpace Studio (Full-Stack) & Game 3D Endless Runner
 
 What are the requirements or prerequisites for taking your course?
-Có kiến thức cơ bản về programming (JavaScript / TypeScript)
-Hiểu cách làm việc với API, HTTP, JSON
-Không yêu cầu kiến thức về AI (sẽ được giải thích từ đầu)
-Có tài khoản để sử dụng Google Antigravity (sẽ hướng dẫn setup trong khoá học)
+Có máy tính macOS, Windows hoặc Linux và tài khoản Google
+Không yêu cầu biết viết code trước (hướng dẫn từ con số 0 cho cả Non-Developer ở Section 0 & Section 1)
+Kiến thức cơ bản về lập trình web / API là điểm cộng cho phần Full-Stack nâng cao ở cuối khóa
 Không yêu cầu kiến thức trước về AI Agent, MCP hay Multi-Agent Systems
 
 Who is this course for?
-Developer muốn ứng dụng AI vào sản phẩm thực tế
-Lập trình viên muốn học AI Agent & Agentic Development từ zero → production
-Backend/Frontend/Fullstack dev muốn tăng tốc độ build app với AI
-Người đang làm sản phẩm muốn tích hợp AI Agent vào workflow hiện tại
-Tech lead / founder muốn hiểu cách xây dựng AI-powered product
-Những ai đã dùng ChatGPT nhưng muốn đi xa hơn (từ prompt → system)
+Non-Developer (PM, BA, Designer, Marketer, Founder, Sinh viên) muốn tự xây web/app/công cụ bằng AI Agent
+Developer (Frontend/Backend/Fullstack) muốn tăng tốc làm việc với Spec-Driven Vibe Coding & Multi-Agent
+Tech Lead / Founder muốn xây dựng quy trình AI Agent an toàn, có kiểm chứng & tối ưu chi phí
+Những ai đã dùng ChatGPT / Gemini web nhưng muốn vượt khỏi vòng lặp copy-paste
 
 Curriculum
 [chapter] Giới thiệu khóa học & định hướng
-- Description: 
+- Description:
 
 [lecture] Mua khoá học với giá ưu đãi như nào ?
-- Description: 
+- Description:
 
 [lecture] Lời cảm ơn
-- Description: 
+- Description:
 
 [lecture] About me
-- Description: 
+- Description:
 
-[lecture] Đối tượng học viên & điều kiện cần để tham gia khoá học
+[lecture] Đối tượng học viên & điều kiện cần để tham gia khoá học (Non-Dev & Dev)
 - Description:
 
 [lecture] Tương tác với giảng viên như thế nào
-- Description: 
-
-[lecture] Truy cập tài nguyên của khoá học như nào ? - QUAN TRỌNG
-- Description: 
-
-[lecture] Hướng dẫn đặt câu hỏi cho giảng viên - QUAN TRỌNG
-- Description: 
-
-[chapter] Foundation: AI Agent & Antigravity Basics
-- Description: Xây nền tảng từ concept → setup → làm quen công cụ
-
-[lecture] AI Agent là gì? Tư duy Agentic AI cho Developer
-- Description: Hiểu đúng bản chất AI Agent và sự khác biệt với AI truyền thống. Nắm được cách Agent “suy nghĩ” và ứng dụng thực tế trong workflow của developer.
-
-[lecture] Google Antigravity là gì? Nền tảng mới thay đổi cách Dev build AI App
-- Description: Tổng quan về Antigravity và cách nó thay đổi cách xây dựng AI Agent. Hiểu vì sao đây là bước tiến tiếp theo trong AI-driven development.
-
-[lecture] Pricing Antigravity: Hiểu chi phí khi build AI App & cách tối ưu
-- Description: Hiểu rõ cost structure khi build AI app production
-
-[lecture] Setup Antigravity từ A-Z: Chuẩn bị môi trường dev chuyên nghiệp
-- Description: Hướng dẫn setup đầy đủ môi trường để bắt đầu build AI Agent.
-
-[lecture] Antigravity IDE: Làm quen giao diện & các thành phần chính
-- Description: Overview nhanh trước khi bắt đầu build AI app
-
-[chapter] Core Concepts - Model, Rules, Workflows & Skills
-- Description: Từ hiểu → build → control → production mindset
-
-[lecture] Model trong AI Agent: Cách chọn Reasoning Model phù hợp
-- Description: Deep dive các model: Gemini, Claude, GPT-OSS
-
-[lecture] Agent Modes & Settings: Kiểm soát hành vi AI Agent
-- Description: Hiểu cách Agent suy nghĩ và thực thi task
-
-[lecture] Build AI App với 1 câu lệnh: Demo sức mạnh Antigravity
-- Description: 
-
-[lecture] Rules trong AI Agent: Kiểm soát hành vi & coding style của Agent
-- Description: Tạo rules để kiểm soát output và hành vi của AI Agent. Áp dụng constraint để Agent hoạt động đúng theo use case.
-
-[lecture] Demo Rules: Trước vs Sau – AI Agent thay đổi như thế nào?
-- Description: So sánh trực quan hiệu quả của việc áp dụng Rules. Hiểu rõ impact của Rules trong production AI system.
-
-[lecture] Workflows trong AI Agent: Tự động hoá quy trình & tăng tốc development
-- Description: Hiểu Workflows là gì và vai trò trong AI Agent. Cách định nghĩa các bước để Agent tự động xử lý task lặp lại. Biến các quy trình thủ công (manual) thành automation với AI.
-
-[lecture] Workflows Demo: Từ manual → auto với AI Agent
-- Description: Demo cách tạo một Workflow hoàn chỉnh trong AI Agent. Xem cách Agent tự động thực thi nhiều bước thay vì làm thủ công. Hiểu rõ cách áp dụng Workflows vào các task thực tế (dev, automation). Nắm được tư duy thiết kế workflow hiệu quả cho production.
-
-[lecture] Agent Skills là gì? Mở rộng sức mạnh AI Agent với Tools
-- Description: Agent Skills là gì? Mở rộng sức mạnh AI Agent với Tools. Agent Skills: Cách AI Agent tương tác với API, Database & Code. Xây dựng Agent Skills: Biến AI Agent thành hệ thống thực thi thực tế. AI Agent Skills: Từ trả lời → hành động (Action-based AI)
-
-[lecture] Demo cách sử dụng Agent Skills từ Vercel Labs trong thực tế
-- Description: Demo cách sử dụng Agent Skills từ Vercel Labs trong thực tế. Hiểu cách Skills giúp AI Agent thực thi workflow phức tạp (không chỉ gọi tool). Áp dụng các skills như React, AI SDK, deployment vào AI Agent. Nắm được cách integrate skills vào project để build production AI system.
-
-[chapter] Prompt Engineering for AI Agents
-- Description: 
-
-[lecture] Prompt Engineering cho AI Agent là gì ?
-- Description: Hiểu Prompt Engineering trong AI Agent và cách prompt ảnh hưởng đến cách agent suy nghĩ, quyết định và hành động.
-
-[lecture] Các lỗi phổ biến khi viết Prompt
-- Description: Những lỗi thường gặp như prompt mơ hồ, xung đột instruction, context quá dài khiến agent trả lời sai.
-
-[lecture] Cách thiết kế Prompt hiệu quả (Role, Goal, Constraints, Output)
-- Description: 
-
-[lecture] Debug & phân tích Prompt (Antigravity Kit)
-- Description: 
-
-[chapter] Context Engineering for AI Agents
-- Description: Quản lý context & memory cho AI Agent khi Vibe Coding, tránh Agent "quên" dự án, giảm token usage, tăng tốc development.
-
-[lecture] Context Engineering là gì và khác gì Prompt Engineering
-- Description: Context Engineering là kỹ thuật thiết kế, quản lý và tối ưu toàn bộ thông tin mà AI Agent nhận được — bao gồm instructions, tools, memory, data — để Agent luôn hoạt động chính xác, nhất quán và tiết kiệm
-
-[lecture] Context Window là gì?
-- Description: Mỗi AI model có một Context Window — giới hạn lượng thông tin nó có thể "nhìn thấy" tại 1 thời điểm.
-
-[lecture] 5 trụ cột của Context Engineering
-- Description: 
-
-[lecture] Token là gì? Tại sao quan trọng?
-- Description: 
-
-[lecture] Context Documents – Bộ nhớ ngoài cho Agent
-- Description: 
-
-[lecture] AGENTS.md – File quan trọng nhất
-- Description: 
-
-[lecture] ARCHITECTURE.md – Bản đồ dự án
-- Description: 
-
-[lecture] PLAN.md – Trạng thái dự án
-- Description: 
-
-[lecture] Kỹ thuật Summarize Context - Giữ Agent "tỉnh táo" trong những phiên làm việc dài
-- Description: 
-
-[lecture] Context Compaction – "Nén" lại conversation
-- Description: 
-
-[chapter] Multi-Agent Systems & Orchestration - Antigravity 2.0
-- Description: 
-
-[lecture] Antigravity 2.0 - Agent first
-- Description: 
-
-[lecture] Antigravity 2.0: Làm quen giao diện & các thành phần chính
-- Description: 
-
-[lecture] Multi-Agent System là gì? Từ Single Agent → Multi-Agent
-- Description: Hiểu cách nhiều AI agents phối hợp với nhau để giải quyết bài toán phức tạp.
-
-[lecture] Trái tim của hệ thống: Subagents Spawning
-- Description: 
-
-[lecture] Demo: Subagents — Quy Trình Phối Hợp Của Một AI Software Team
-- Description: 
-
-[lecture] Demo — Slash Commands: /goal, /grill-me, /browser
-- Description: 
-
-[chapter] Model Context Protocol (MCP): Kết nối AI Agents với External System
-- Description: Sau section này, học viên sẽ hiểu rõ MCP và vai trò của nó trong việc xây dựng AI Agents, biết cách kết nối AI với MCP để gọi tool và sử dụng dữ liệu thực tế.
-
-[lecture] MCP là gì? Tổng quan và kiến trúc hệ thống
-- Description: 
-
-[lecture] Review workflow vibe coding với MCP + Google Stitch
-- Description: 
-
-[lecture] Kết nối IDE tới Google Stitch MCP server
-- Description: 
-
-[lecture] Cài đặt Stitch Agent Skills
-- Description: 
-
-[lecture] GitHub MCP Server là gì? Setup trong Antigravity
-- Description: 
-
-[lecture] GitHub MCP Server Demo: 4 Use Cases thực tế
-- Description: 
-
-[chapter] Vibe Coding Dự Án Thực Tế – Từ Ý Tưởng Đến Sản Phẩm - UPDATING
-- Description: Áp dụng toàn bộ kiến thức từ Section 1-5 để xây dựng một dự án web hoàn chỉnh bằng phương pháp Vibe Coding, sử dụng Google Stitch MCP (thiết kế UI) và GitHub MCP (quản lý source code)
-
-[lecture] Tổng Quan Vibe Coding & Giới thiệu dự án
 - Description:
 
-[lecture] Quy trình 4 bước khi Vibe coding
-- Description: 
+[lecture] Truy cập tài nguyên của khoá học như nào ? - QUAN TRỌNG
+- Description:
 
-[lecture] Cài đặt plugin Agent Skills - Đóng gói quy trình phát triển phần mềm
-- Description: 
+[lecture] Hướng dẫn đặt câu hỏi cho giảng viên - QUAN TRỌNG
+- Description:
 
-[lecture] Tìm hiểu về PRD (Project requirement document)
-- Description: 
+[chapter] Section 0 · Chuẩn Bị Môi Trường (Dành cho cả Non-Developer)
+- Description: Cài đặt Google Antigravity App, Node.js LTS (v24/v26), Git và GitHub từ con số 0.
 
-[lecture] Lập kế hoạch dự án VibeSpace - PRD, PLAN, ARCHITECTURE (context document)
-- Description: 
+[lecture] Hướng dẫn cài đặt Bộ Công Cụ & Môi Trường Vibe Coding từ A-Z
+- Description: Chuẩn bị 4 công cụ nền tảng và kiểm tra môi trường hoạt động bằng 1 dòng lệnh.
 
-[lecture] Thiết kế UI cho VibeSpace trên Google Stitch
-- Description: 
+[chapter] Section 1 · Foundation: AI Agent & Antigravity Basics
+- Description: Xây nền tảng từ tư duy Agentic → 4 Surfaces → Pricing → Setup & làm quen giao diện.
 
-[lecture] Chuyển đổi Thiết kế UI → Code - Chạy dự án ở localhost
-- Description: 
+[lecture] AI Agent là gì? Tư duy Agentic AI cho Non-Dev & Dev
+- Description: Bản chất AI Agent vs Chatbot truyền thống, Agent Loop 5 bước và tư duy Supervisor.
 
-[lecture] Triển khai website lên Production với Vercel
-- Description: 
+[lecture] Google Antigravity là gì? Hệ sinh thái 4 Surfaces
+- Description: Khám phá Antigravity App (Software Engineering & Knowledge Work), CLI (agy), IDE Extensions + ACP, Python SDK, Remote Agents & Remote Control.
 
-[lecture] Mở rộng dự án VibeSpace gồm Backend và Database
-- Description: 
+[lecture] Pricing Antigravity & Quản lý AI Credits
+- Description: Phân biệt Free, Plus, Pro (Paid vs Trial), Ultra, Enterprise; chu kỳ 5h vs tuần; AI Credit Overages và 5 mẹo tiết kiệm quota.
 
-[lecture] Kết nối MCP tới Render và Supabase
-- Description: 
+[lecture] Setup Antigravity từ A-Z (App, CLI & IDE)
+- Description: Cài đặt Antigravity App, chọn Interface Layout, import cấu hình cũ, cài đặt CLI agy và tạo project đầu tiên.
 
-[lecture] Vibe Coding Làm Game 3D Endless Runner - Dự án 2
-- Description: 
+[lecture] Làm quen Giao diện Antigravity App & CLI
+- Description: Sidebar, Conversation Stream, Side Panel, Built-in Browser, Overview, Review Diff, Automations và CLI TUI cơ bản.
+
+[chapter] Section 2 · Core Concepts: Models, Permissions, Rules, Skills & Dynamic Workflows
+- Description: Từ bộ não Model → rào chắn Sandbox → Rules & /learn → Dynamic Workflows & Agent Skills.
+
+[lecture] Model trong AI Agent & Orchestrator
+- Description: Deep dive Gemini 4 Neon/Carbon/Hydrogen, Claude 5.5, Thinking Effort (Low–Extra), deprecation notice và cơ chế Orchestrator.
+
+[lecture] Agent Modes, Permissions & Terminal Sandbox
+- Description: 4 Permission Presets (Request Review, Default, Auto, Turbo), luật Deny > Ask > Allow, OS-level Terminal Sandbox và CLI modes.
+
+[lecture] Build AI App & Widget với 1 câu lệnh
+- Description: Thực hành cho cả Non-Dev (/generative_ui) và Dev (Mini Web App + Built-in Browser tự kiểm thử).
+
+[lecture] Rules trong AI Agent (AGENTS.md & .agents/rules/)
+- Description: Phân biệt AGENTS.md (no frontmatter) và .agents/rules/*.md (4 trigger modes), flat scan, .agents/rules.json, @[label](path) & budget 20K tokens.
+
+[lecture] Demo Rules: Trước vs Sau & Lệnh /learn
+- Description: So sánh trực quan Trước vs Sau khi có Rules và dùng /learn tạo learning_proposal.md tự động.
+
+[lecture] Từ Legacy Workflows sang Dynamic Workflows (/run-workflow)
+- Description: Legacy Markdown Workflows đã deprecate → /migrate-workflows sang Skills và kiến trúc Dynamic Workflows Python.
+
+[lecture] Demo Dynamic Workflows (/run-workflow)
+- Description: Thực hành parallel() và pipeline() điều phối nhiều agent theo JSON Schema và lưu lại script tái sử dụng.
+
+[lecture] Agent Skills là gì? Chuẩn mở agentskills.io
+- Description: Cấu trúc <skill>/SKILL.md + scripts/examples/resources, Progressive Disclosure và cách gọi /<skill-name>.
+
+[lecture] Demo Agent Skills & Marketplace Plugins
+- Description: Cài plugin từ Antigravity Marketplace (modern-web-guidance-plugin, chrome-devtools-plugin...) và tự tạo Custom Skill.
+
+[chapter] Section 3 · Prompt Engineering & Verification Harness for AI Agents
+- Description: Thiết kế prompt chuẩn Agent, chống Prompt Injection và kiểm chứng 3 lớp.
+
+[lecture] Prompt Engineering cho AI Agent là gì?
+- Description: Prompt điều khiển Agent Loop, Tool Calling & Verification khác hoàn toàn prompt chatbot.
+
+[lecture] Các lỗi phổ biến & Bẫy Prompt Injection
+- Description: 5 lỗi viết prompt hay gặp và cách tự bảo vệ trước Indirect Prompt Injection từ web/tài liệu ngoài.
+
+[lecture] Thiết kế Prompt & Harness hiệu quả (Goal, Scope, Constraints, Verification)
+- Description: Framework 4 phần, Negative Constraints, Harness Engineering và combo /plan /grill-me.
+
+[lecture] Debug Prompt & 3 Lớp Kiểm Chứng (Verification Loop)
+- Description: Đọc tool logs, Revert/Fork & /btw, phát hiện Agent gian lận test (weakened assertions) và kiểm chứng với /browser.
+
+[chapter] Section 4 · Context Engineering for AI Agents
+- Description: Quản lý context & memory cho AI Agent, tránh "quên" dự án và tối ưu token.
+
+[lecture] Context Engineering là gì và khác gì Prompt Engineering
+- Description: Khái niệm Context Engineering, bài toán Agent quên và sự tiến hoá từ Prompt Engineering.
+
+[lecture] Context Window là gì?
+- Description: Cơ chế "RAM" 128K–1M tokens của LLM và hiện tượng thông tin loãng.
+
+[lecture] 5 trụ cột của Context Engineering
+- Description: Instructions, Tools, Memory, Retrieval, State ánh xạ vào Antigravity.
+
+[lecture] Token là gì? Fixed Overhead & Chi phí
+- Description: Cách đếm token, fixed overhead vs dynamic context và ảnh hưởng đến chi phí/tốc độ.
+
+[lecture] Context Documents – Bộ nhớ ngoài cho Agent
+- Description: Giải pháp AGENTS.md, ARCHITECTURE.md, PLAN.md, DESIGN.md.
+
+[lecture] AGENTS.md – File quan trọng nhất
+- Description: Cấu trúc AGENTS.md gọn (<150 dòng), tuân thủ budget 20K tokens.
+
+[lecture] ARCHITECTURE.md – Bản đồ dự án
+- Description: Tóm tắt kiến trúc & data flow tránh scan toàn bộ codebase.
+
+[lecture] PLAN.md – Trạng thái dự án
+- Description: Giữ tiến độ & ưu tiên công việc xuyên suốt các phiên.
+
+[lecture] Kỹ thuật Summarize Context & /compact, /btw, /context
+- Description: Nén hội thoại bằng /compact [focus], hỏi phụ bằng /btw, đo token bằng /context, Handoff và Quarantine (Revert/Fork).
+
+[lecture] Just-in-Time Context & Knowledge Items (/learn)
+- Description: Dùng @-mentions, Quote (Cmd/Ctrl+L), Knowledge Items, /learn và Lazy vs Eager MCP Loading.
+
+[chapter] Section 5 · Multi-Agent Systems & Orchestration
+- Description: Thiết kế và điều phối đội ngũ AI Agent trong Google Antigravity.
+
+[lecture] Triết lý Agent-First trong Google Antigravity
+- Description: Chuyển từ Chat-first sang Agent-first đa bề mặt (App, CLI, Remote Agents).
+
+[lecture] Giao diện Điều phối & Thành phần Multi-Agent
+- Description: Overview Panel, Side Panel, Swarm Board, CLI /agents & /tasks, Local vs Worktree, Gemini 4 & Orchestrator.
+
+[lecture] Multi-Agent System & Ma trận Chọn Công cụ
+- Description: 4 patterns và ma trận chọn Single Agent / Orchestrator / Subagents / Dynamic Workflows / /swarm / /boost / /teamwork.
+
+[lecture] Trái tim của hệ thống: Subagents Spawning & Custom Subagents
+- Description: invoke_subagent, research/browser/self, custom .agents/agents/*.md, Context Isolation, 10 levels & Permission Bubbling.
+
+[lecture] Demo: Multi-Agent Team với /swarm (và /boost, /teamwork)
+- Description: Xây Kanban Board trên Shared Message Board với @verifier cross-model và tổng quan /boost, /teamwork.
+
+[lecture] Demo Slash Commands: /plan /grill-me, /goal, /browser, /schedule & /automation
+- Description: Thực hành combo lệnh mạnh nhất, Built-in Browser (v2.30+) và phân biệt /schedule vs /automation + Sidecars.
+
+[chapter] Section 6 · Model Context Protocol (MCP), Hooks, Plugins & Security
+- Description: Kết nối AI Agents với hệ thống ngoài an toàn qua MCP, ACP, A2A, Marketplace Plugins, MCP Apps & Lifecycle Hooks.
+
+[lecture] MCP là gì? Kiến trúc, Giao thức AI 2026 & Lazy Loading
+- Description: MCP vs ACP vs A2A, Streamable HTTP (serverUrl), OAuth CIMD/DCR và Lazy vs Eager tool loading.
+
+[lecture] Workflow Thiết Kế UI & App: /generative_ui + DESIGN.md + Built-in Browser
+- Description: Dựng prototype bấm thử ngay trong App, xuất DESIGN.md và tích hợp Figma/Canva MCP nếu cần.
+
+[lecture] Marketplace Plugins, MCP Apps (ui://) & Google Developer Knowledge MCP
+- Description: Cài plugin 5 lớp từ Marketplace, UI tương tác MCP Apps (SEP-1865) và chống bịa API bằng Google Developer Knowledge MCP.
+
+[lecture] Lifecycle Hooks (hooks.json) & Bảo mật AI Agent
+- Description: PreToolUse, PostToolUse, Stop hooks; Least Privilege (enabledTools/disabledTools); bảo vệ secrets & chống Prompt Injection.
+
+[lecture] GitHub MCP & Workspace Config trong Antigravity
+- Description: Tạo Fine-grained PAT, cấu hình global vs workspace an toàn và kiểm soát quyền ghi.
+
+[lecture] MCP Demo: 4 Use Cases Thực Tế (Dev & Non-Dev)
+- Description: Branch/PR, Issue triage → PLAN.md, Google Developer Knowledge MCP và Google Workspace Plugin (Docs/Sheets/Drive).
+
+[chapter] Section 7 · Vibe Coding Dự Án Thực Tế — Từ Ý Tưởng Đến Sản Phẩm
+- Description: Áp dụng Spec-Driven Development, /generative_ui, /swarm, 3-Layer Verification & MCP xây dựng VibeSpace Studio và Game 3D Endless Runner.
+
+[lecture] Tổng quan Vibe Coding 2026 & Giới thiệu dự án VibeSpace
+- Description: Bước tiến sang Spec-Driven Development & Harness Engineering; giới thiệu VibeSpace Studio.
+
+[lecture] Quy trình 4 bước Vibe Coding chuẩn 2026
+- Description: Spec & Plan → /generative_ui & DESIGN.md → Build & 3-Layer Verify → Ship & Remote Ops.
+
+[lecture] Cài đặt Plugins & Agent Skills cho dự án
+- Description: Cài đặt modern-web-guidance, chrome-devtools, vercel, supabase từ Marketplace và tạo custom skill /verify-vibespace.
+
+[lecture] Tìm hiểu về PRD & Executable Specs (EARS + Acceptance Criteria)
+- Description: Viết PRD kiểm thử được kết hợp /plan /grill-me.
+
+[lecture] Lập kế hoạch dự án VibeSpace (PRD, AGENTS.md, ARCHITECTURE.md, PLAN.md)
+- Description: Khởi tạo trọn bộ Context Documents & rào chắn trước khi code.
+
+[lecture] Thiết kế UI & DESIGN.md cho VibeSpace bằng /generative_ui
+- Description: Dựng prototype tương tác ngay trong Side Panel và xuất docs/DESIGN.md.
+
+[lecture] Chuyển đổi DESIGN.md → React + Vite & 3 Lớp Kiểm Chứng
+- Description: Build VibeSpace React 19 + Vite + TypeScript (kèm bản mở nhanh demo/ cho Non-Dev) và kiểm chứng bằng /browser.
+
+[lecture] Triển khai website lên Production với Vercel Plugin
+- Description: Đẩy code lên GitHub, deploy Vercel Production và kiểm chứng Live URL bằng /browser.
+
+[lecture] Mở rộng dự án VibeSpace gồm Backend & Database (Node.js + Supabase)
+- Description: Thêm Express API, Supabase PostgreSQL + Row Level Security (RLS) và bảo vệ biến môi trường .env.
+
+[lecture] Kết nối Supabase MCP, Hosting MCP & Remote Agents / Remote Control
+- Description: Thao tác migration & đọc log deploy qua MCP (Least Privilege) và làm việc từ xa trên điện thoại/cloud.
+
+[lecture] Vibe Coding Làm Game 3D Endless Runner — Dự án 2 (/swarm + /browser)
+- Description: Xây game 3D Three.js bằng /swarm (@world-gen, @player-physics, @audio-ui, @verifier) và kiểm thử WebGL qua /browser.

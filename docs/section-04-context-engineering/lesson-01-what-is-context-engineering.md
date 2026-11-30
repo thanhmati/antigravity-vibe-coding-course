@@ -23,7 +23,7 @@ Sau bài này, bạn sẽ:
 
 Hãy tưởng tượng bạn đang Vibe Coding một dự án web:
 
-```
+```text
 🗣️ Phiên 1: "Tạo component Header với logo, navigation menu, dark mode toggle"
 ✅ Agent tạo Header.tsx hoàn hảo
 
@@ -44,7 +44,7 @@ Hãy tưởng tượng bạn đang Vibe Coding một dự án web:
 | **Hỏi lại thông tin** | "Dự án dùng framework gì?" (dù đã nói trước đó) |
 | **Hallucinate** | Tự bịa ra file, function không tồn tại |
 
-> 💡 **Sự thật:** Theo nghiên cứu, **~80% lỗi của AI Agent là do thiếu context**, không phải do model kém. Agent không "ngu" – Agent chỉ "quên".
+> 💡 **Sự thật thực tế:** Phần lớn lỗi của AI Agent trong dự án dài hơi **không phải do model kém, mà do thiếu ngữ cảnh đúng hoặc bị nhiễu bởi ngữ cảnh cũ** — Agent không "ngu", Agent chỉ "quên" hoặc đang nhìn vào sai mảnh thông tin.
 
 ---
 
@@ -117,7 +117,7 @@ graph TD
         E["📝 Output Agent đã sinh"]
     end
 
-    F["⚠️ Giới hạn!<br/>128K - 1M tokens"] --> CW
+    F["⚠️ Giới hạn!<br/>VD: 512K (Gemini 4 Neon) · 128K–1M tokens"] --> CW
 
     style CW fill:#1e1b4b,stroke:#6366f1,color:#fff
     style F fill:#ef4444,stroke:#dc2626,color:#fff
@@ -154,7 +154,7 @@ flowchart TD
 
 #### Nguyên nhân 1: Context Window bị đầy
 
-```
+```text
 Conversation bắt đầu:
 ┌─────────────────────────────┐
 │ System Prompt    (500 tk)   │
@@ -178,7 +178,7 @@ Sau 2 giờ làm việc:
 
 #### Nguyên nhân 2: Mở conversation mới
 
-```
+```text
 Phiên 1:                          Phiên 2 (ngày hôm sau):
 ┌──────────────────────┐          ┌──────────────────────┐
 │ ✅ Biết tech stack    │          │ ❓ Tech stack gì?     │
@@ -192,7 +192,7 @@ Phiên 1:                          Phiên 2 (ngày hôm sau):
 
 Khi conversation dài, thông tin cũ có thể **mâu thuẫn** với thông tin mới:
 
-```
+```text
 Tin nhắn #5:  "Dùng Tailwind CSS cho styling"
 Tin nhắn #30: "Chuyển sang dùng CSS Modules"
 
@@ -242,7 +242,7 @@ graph TD
 | **System Prompt** | Hướng dẫn ở mức session |
 
 **Ví dụ Rules:**
-```
+```markdown
 - Luôn dùng TypeScript strict mode
 - Component React dùng functional component + hooks
 - Tên file component: PascalCase (VD: UserProfile.tsx)
@@ -260,9 +260,9 @@ graph TD
 
 | Công cụ | Khả năng |
 |---------|---------|
-| **Agent Skills** | stitch-design, react-components, enhance-prompt |
-| **MCP Servers** | Stitch MCP (design UI), GitHub MCP (quản lý git) |
-| **Built-in tools** | File read/write, terminal, browser, grep |
+| **Agent Skills (`agentskills.io`)** | `modern-web-guidance`, custom `.agents/skills/` |
+| **MCP Servers** | GitHub MCP, Google Developer Knowledge MCP, Supabase MCP |
+| **Built-in tools** | File read/write, Terminal Sandbox, Built-in Browser, Grep |
 
 → Agent có đúng tools → giải quyết đúng việc → **không phải workaround** → tiết kiệm token.
 
@@ -300,7 +300,7 @@ graph LR
 
 **"Chỉ lấy thông tin CẦN THIẾT, không dump tất cả"**
 
-```
+```text
 ❌ Sai: Paste toàn bộ 50 file vào prompt       → 100K+ tokens
 ✅ Đúng: Chỉ reference file đang cần sửa        → 2K tokens
 ```
@@ -339,7 +339,7 @@ graph LR
 
 **Ví dụ cụ thể:**
 
-```
+```text
 "Hello world"          → 2 tokens
 "Xin chào thế giới"   → 7 tokens  (tiếng Việt tốn hơn!)
 1 file React 200 dòng → ~1,500 tokens
@@ -363,27 +363,19 @@ graph TD
     style L fill:#8b5cf6,stroke:#7c3aed,color:#fff
 ```
 
-### 5.3 Ví dụ chi phí thực tế
+### 5.3 Ví dụ chi phí thực tế (Và lưu ý về "Chi phí cố định")
 
-Giả sử bạn Vibe Coding 1 ngày (8 giờ) **không tối ưu**:
+Giả sử bạn Vibe Coding 1 ngày (8 giờ):
 
-| Hoạt động | Token ước tính | Lần/ngày | Tổng |
-|-----------|---------------|---------|------|
-| Agent scan toàn bộ source | 30,000 input | 20 lần | 600,000 |
-| Agent sinh code response | 5,000 output | 20 lần | 100,000 |
-| Giải thích lại dự án | 2,000 input | 10 lần | 20,000 |
-| **Tổng** | | | **720,000 tokens** |
+> ⚠️ **Lưu ý quan trọng:** Mỗi lượt gửi đi luôn có một phần **chi phí cố định (Fixed Overhead)** gồm System Prompt, định nghĩa công cụ, Rules luôn bật và lịch sử đã nén (may mắn là Antigravity tự **lazy-load MCP tools** và hỗ trợ **Prompt Caching** để giảm mạnh chi phí phần cố định này). Context Engineering giúp bạn **cắt giảm phần chi phí động (Dynamic Context)** tăng phình sau mỗi lượt!
 
-**Sau khi áp dụng Context Engineering:**
+**Nếu KHÔNG tối ưu (để Agent tự scan lại liên tục):**
+- Mỗi lần hỏi ở phiên mới, Agent scan hàng chục file (~20,000–40,000 input tokens động/lượt) + làm Context Window nhanh đầy khiến chất lượng suy giảm.
 
-| Hoạt động | Token ước tính | Lần/ngày | Tổng |
-|-----------|---------------|---------|------|
-| Agent đọc AGENTS.md (thay vì scan) | 500 input | 20 lần | 10,000 |
-| Agent sinh code response | 5,000 output | 20 lần | 100,000 |
-| Không cần giải thích lại | 0 | 0 | 0 |
-| **Tổng** | | | **110,000 tokens** |
-
-> 🎯 **Tiết kiệm ~85% tokens** — chỉ bằng cách quản lý context tốt hơn!
+**Sau khi áp dụng Context Engineering (`AGENTS.md` + `@mentions` + `/compact` + `/btw`):**
+- Agent đọc `AGENTS.md` (~500 tokens) + chỉ mở đúng 1–2 file được `@` nhắc tới.
+- Dùng `/btw` hỏi câu phụ không làm phình lịch sử chính; dùng `/compact` sau mỗi cột mốc.
+- **Kết quả thực tế:** Giảm mạnh lượng token động bị đọc thừa, tốc độ phản hồi nhanh hơn rõ rệt và tránh chạm trần quota 5 giờ sớm!
 
 ---
 
@@ -402,11 +394,11 @@ graph LR
     end
 
     subgraph "Antigravity Features"
-        I1["Rules<br/>AGENTS.md"]
-        T1["Skills<br/>MCP Servers"]
-        M1["Knowledge Items<br/>Conversation Logs"]
-        R1["File Search<br/>Grep / Glob"]
-        S1["Artifacts<br/>Task tracking"]
+        I1["AGENTS.md · .agents/rules/<br/>/learn"]
+        T1["Skills · Marketplace<br/>Lazy MCP Servers"]
+        M1["Knowledge Items<br/>/compact · handoff.md"]
+        R1["@-mentions · Quote (Cmd+L)<br/>Grep / Glob"]
+        S1["Artifacts · /btw<br/>/context (CLI)"]
     end
 
     I --> I1
@@ -423,30 +415,30 @@ graph LR
 ```
 
 | Trụ cột | Antigravity Feature | Bạn đã học ở | Sẽ học sâu ở |
-|---------|-------------------|--------------|----|
-| Instructions | Rules, System Prompt | Section 2 | Bài 2 (AGENTS.md) |
-| Tools | Skills, MCP | Section 2, 5 | — |
-| Memory | Knowledge Items | — | **Bài 3, 5** |
-| Retrieval | File search, grep | — | **Bài 4** |
-| State | Artifacts | Section 2 | **Bài 3** |
+|---|---|---|---|
+| Instructions | `AGENTS.md`, `.agents/rules/*.md`, `/learn` | Section 2 | Bài 2, Bài 5 |
+| Tools | Skills (`SKILL.md`), Lazy MCP | Section 2 | Section 6 |
+| Memory | Knowledge Items, `handoff.md`, `/compact` | — | **Bài 3, Bài 5** |
+| Retrieval | `@`-mentions, Quote (`Cmd/Ctrl+L`), Grep | — | **Bài 4** |
+| State | Artifacts, `/btw`, `/context` | Section 2 | **Bài 3, Bài 5** |
 
 ---
 
 ## 📝 Tóm tắt bài học
 
 | Khái niệm | Nội dung chính |
-|-----------|---------------|
+|---|---|
 | **Context Engineering** | Thiết kế toàn bộ môi trường thông tin cho Agent |
-| **Khác Prompt Engineering** | PE = viết 1 câu lệnh. CE = thiết kế cả hệ thống |
+| **Khác Prompt Engineering** | PE = viết 1 câu lệnh. CE = thiết kế cả hệ thống thông tin & bộ nhớ |
 | **Tại sao Agent quên** | Context Window đầy, phiên mới reset, context rot |
 | **5 trụ cột** | Instructions, Tools, Memory, Retrieval, State |
-| **Token** | Đơn vị chi phí — Context Engineering giúp tiết kiệm ~85% |
+| **Token** | Đơn vị chi phí — Context Engineering giúp cắt phần token đọc thừa và giữ hiệu suất ổn định |
 
 ---
 
 ## ⏭️ Bài tiếp theo
 
-**Bài 2: Project Context Documents – "Bộ nhớ ngoài" cho Agent** — Chúng ta sẽ tạo các file AGENTS.md, ARCHITECTURE.md để Agent hiểu dự án ngay lập tức, không cần scan toàn bộ code.
+[**Bài 2: Project Context Documents – "Bộ nhớ ngoài" cho Agent**](lesson-02-project-context-documents.md) — Chúng ta sẽ tạo các file `AGENTS.md`, `ARCHITECTURE.md`, `PLAN.md` để Agent hiểu dự án ngay lập tức, không cần scan toàn bộ code.
 
 ---
 

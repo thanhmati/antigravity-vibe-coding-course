@@ -8,10 +8,10 @@
 
 | Type | Description | How |
 |------|-------------|-----|
-| 🐛 **Bug Report** | Lỗi chính tả, link hỏng, code sai | [Open Issue](../../issues/new?template=bug_report.md) |
+| 🐛 **Bug Report** | Lỗi chính tả, link hỏng, code sai | [Bug Report Template](.github/ISSUE_TEMPLATE/bug_report.md) |
 | 📝 **Content Fix** | Sửa nội dung chưa chính xác | Submit a Pull Request |
-| 💡 **Feature Request** | Đề xuất bài học mới | [Open Issue](../../issues/new?template=feature_request.md) |
-| ❓ **Question** | Hỏi về nội dung bài học | [Open Issue](../../issues/new?template=question.md) |
+| 💡 **Feature Request** | Đề xuất bài học mới | [Feature Request Template](.github/ISSUE_TEMPLATE/feature_request.md) |
+| ❓ **Question** | Hỏi về nội dung bài học | [Question Template](.github/ISSUE_TEMPLATE/question.md) |
 
 ---
 

@@ -46,7 +46,7 @@ Khi Vibe Coding một dự án thực tế, bạn sẽ gặp các vấn đề sa
 - **Thời lượng:** ~20 phút
 - **Nội dung:**
   - Định nghĩa Context Window và cơ chế hoạt động của "RAM" trong LLM.
-  - Phân tích giới hạn context window của các mô hình phổ biến (Gemini, Claude, GPT).
+  - Phân tích giới hạn context window của các mô hình hiện hành (**Gemini 4 Neon / Carbon / Hydrogen**, **Claude 5.5**).
   - Hiện tượng "Lost in the middle" khi context quá lớn.
 
 ### Lecture 4.3: 5 trụ cột của Context Engineering
@@ -85,27 +85,27 @@ Khi Vibe Coding một dự án thực tế, bạn sẽ gặp các vấn đề sa
   - Quản lý task list, tiến độ và độ ưu tiên thông qua `PLAN.md`.
   - Giữ trạng thái làm việc đồng bộ giữa developer và AI Agent xuyên suốt dự án.
 
-### Lecture 4.9: Kỹ thuật Summarize Context - Giữ Agent "tỉnh táo" trong những phiên làm việc dài
+### Lecture 4.9: Kỹ thuật Summarize Context & `/compact`, `/btw`, `/context`
 - **Thời lượng:** ~40 phút
 - **Nội dung:**
-  - Khi nào conversation bị loãng hoặc ngộ độc context.
-  - Kỹ thuật tự động hóa tóm tắt conversation hiện tại để chuyển giao sang session mới.
-  - Sử dụng Handoff document (`handoff.md`) để duy trì liên tục tiến độ dự án.
+  - Khi nào conversation bị loãng hoặc ngộ độc context (Context Rot / Poisoning).
+  - Nén hội thoại bằng **`/compact [focus]`**, tách câu hỏi phụ bằng **`/btw`**, và đo token bằng **`/context`**.
+  - Sử dụng Handoff document (`handoff.md`) và **Context Quarantine** (Revert / `/rewind` / Fork / New Conversation).
 
-### Lecture 4.10: Context Compaction – "Nén" lại conversation
-- **Thời lượng:** ~30 phút
+### Lecture 4.10: Just-in-Time Context & Knowledge Items (`/learn`)
+- **Thời lượng:** ~35 phút
 - **Nội dung:**
-  - Kỹ thuật "nén" cuộc hội thoại dài bằng cách gộp lịch sử và loại bỏ các chi tiết thừa thãi.
-  - Cách thức khởi tạo một conversation sạch kết hợp inject context đã được "nén" để tiết kiệm token và tăng tốc độ xử lý.
+  - Nguyên tắc *Minimal Viable Context* với **`@-mentions`** và **Quote (`Cmd/Ctrl + L`)** (Bài 4.4).
+  - Bộ nhớ dài hạn với **Knowledge Items (KI)**, tự động lưu Rule/Skill qua **`/learn`**, và tối ưu **Lazy vs Eager MCP Loading** (Bài 4.5).
 
 ---
 
 ## 🛠 Tổng hợp kỹ thuật Context Engineering
 
-| Kỹ thuật                  | Vấn đề giải quyết                | Token tiết kiệm | Bài học |
-| ------------------------- | -------------------------------- | --------------- | ------- |
-| **AGENTS.md**             | Agent không biết convention      | ~30%            | Bài 4.6 |
-| **ARCHITECTURE.md**       | Agent scan toàn bộ source        | ~40%            | Bài 4.7 |
-| **PLAN.md**               | Mất kiểm soát tiến trình dự án   | ~20%            | Bài 4.8 |
-| **Handoff Document**      | Mất context giữa các phiên       | ~60%            | Bài 4.9 |
-| **Context Compaction**    | Conversation dài bị quên         | ~50%            | Bài 4.10|
+| Kỹ thuật | Vấn đề giải quyết | Bài học |
+|---|---|---|
+| **AGENTS.md & Rules (20K budget)** | Agent không biết convention | [Bài 4.2](lesson-02-project-context-documents.md) |
+| **ARCHITECTURE.md & PLAN.md** | Agent scan toàn bộ source, mất tiến độ | [Bài 4.2](lesson-02-project-context-documents.md) |
+| **`/compact`, `/btw`, `/context`, Revert** | Conversation dài bị loãng / context rot | [Bài 4.3](lesson-03-summarize-context-techniques.md) |
+| **`@`-mentions & Quote (`Cmd/Ctrl+L`)** | Context inflation do dump cả thư mục | [Bài 4.4](lesson-04-just-in-time-context.md) |
+| **Knowledge Items, `/learn`, Lazy MCP** | Quên xuyên phiên & tràn MCP tool schemas | [Bài 4.5](lesson-05-knowledge-items-memory.md) |

@@ -23,7 +23,7 @@ Sau bài này, bạn sẽ:
 
 Bạn mở Antigravity, bắt đầu conversation mới và gõ:
 
-```
+```text
 "Thêm chức năng dark mode cho ứng dụng"
 ```
 
@@ -107,7 +107,11 @@ graph TD
 
 ### 3.1 AGENTS.md là gì?
 
-**AGENTS.md** là file đặt ở root dự án, chứa **tất cả thông tin Agent cần biết** để làm việc đúng. Giống như một bản "onboarding guide" cho nhân viên mới.
+**AGENTS.md** là chuẩn mở dùng chung (Agentic AI Foundation / Linux Foundation) đặt ở root dự án, chứa **tất cả thông tin Agent cần biết** để làm việc đúng ngay lập tức. Trong Antigravity, `AGENTS.md` (hoặc `GEMINI.md`) **không cần YAML frontmatter** và luôn được bật tự động (`always_on`) ở mọi lượt chat.
+
+> ⚠️ **Quy tắc vàng về độ dài:** Hãy giữ `AGENTS.md` ngắn gọn (**dưới ~150 dòng**). Antigravity giới hạn mỗi file rule tối đa **24 KB** và tổng ngân sách cho mọi `always_on` rules là **20,000 tokens** — nếu nhồi quá dài, rule có thể bị giáng cấp thành pointer! Chi tiết từng mảng nên tách sang `.agents/rules/*.md` với `trigger: model_decision` hoặc `glob`.
+
+> 💡 **Dành cho Non-Developer:** Nếu bạn làm dự án nội dung, tài liệu nghiên cứu hay kinh doanh (Knowledge Work), `AGENTS.md` vẫn là file quan trọng nhất — bạn chỉ cần ghi vào đó: *Mục tiêu dự án, đối tượng người đọc, giọng văn, bảng thuật ngữ, và cấu trúc thư mục tài liệu.*
 
 ### 3.2 Cấu trúc AGENTS.md
 
@@ -137,11 +141,12 @@ Dưới đây là template bạn có thể **copy và tuỳ chỉnh** cho dự �
 - **Status:** MVP - Đang phát triển
 
 ## Tech Stack
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16 (App Router) hoặc React 19 + Vite
 - **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS
-- **State:** React hooks (useState, useReducer)
-- **Data:** Mock data trong /src/data/
+- **Styling:** Tailwind CSS v4
+- **State:** React hooks (`useState`, `useReducer`)
+- **Commands:** `npm run typecheck`, `npm test`, `npm run build`
+- **Data:** Mock data trong `/src/data/`
 
 ## Project Structure
 
@@ -178,13 +183,13 @@ src/
 ### 3.4 Nguyên tắc viết AGENTS.md hiệu quả
 
 | Nguyên tắc | ✅ Tốt | ❌ Xấu |
-|-----------|--------|--------|
-| **Ngắn gọn** | "Framework: Next.js 14 App Router" | "Chúng ta sử dụng framework Next.js phiên bản 14 với App Router pattern vì nó hỗ trợ SSR tốt..." |
-| **Chỉ thị rõ ràng** | "Components: PascalCase, functional only" | "Cố gắng đặt tên component theo PascalCase nếu có thể" |
-| **Cập nhật thường xuyên** | Thêm rule mới khi Agent mắc lỗi lặp | Viết 1 lần rồi không bao giờ cập nhật |
-| **Actionable** | "KHÔNG dùng any type" | "TypeScript rất quan trọng cho dự án" |
+|---|---|---|
+| **Ngắn gọn (<150 dòng)** | `"Framework: React 19 + Vite + TypeScript"` | `"Chúng ta sử dụng framework React vì..."` (viết thành văn dài 3 đoạn) |
+| **Chỉ thị rõ ràng** | `"Components: PascalCase, functional only"` | `"Cố gắng đặt tên component theo PascalCase nếu có thể"` |
+| **Cập nhật bằng `/learn`** | Gõ `/learn` khi Agent vừa sửa lỗi lặp | Viết 1 lần rồi không bao giờ cập nhật |
+| **Actionable** | `"KHÔNG dùng any type; chạy npm test trước khi xong"` | `"TypeScript rất quan trọng cho dự án"` |
 
-> 💡 **Mẹo hay:** Mỗi khi Agent mắc lỗi lặp đi lặp lại, **thêm 1 rule vào AGENTS.md** để ngăn lỗi đó ở tương lai. AGENTS.md là file "sống" — luôn được cập nhật.
+> 💡 **Mẹo hay:** Mỗi khi Agent mắc lỗi lặp đi lặp lại, hãy gõ **`/learn`** để Antigravity tự đề xuất cập nhật vào `AGENTS.md` hoặc `.agents/rules/`. `AGENTS.md` là file "sống"!
 
 ---
 
@@ -302,14 +307,14 @@ Khi bắt đầu phiên mới, Agent cần biết:
 ### 5.3 PLAN.md giúp Agent thế nào?
 
 **Không có PLAN.md:**
-```
+```text
 🗣️ "Tiếp tục phát triển ứng dụng"
 🤖 Agent: "Để tôi scan toàn bộ code để xem bạn đã làm gì..."
    → Tốn 30,000+ tokens, 1 phút
 ```
 
 **Có PLAN.md:**
-```
+```text
 🗣️ "Đọc PLAN.md và tiếp tục task đang dở"
 🤖 Agent: "OK, tôi thấy Grammar Quiz đang dở.
    Đã xong QuizCard, cần làm Timer countdown và Score tracking.
@@ -349,13 +354,15 @@ flowchart TD
 
 Sau khi tạo xong, dự án sẽ có cấu trúc:
 
-```
+```text
 english-practice-hub/
-├── AGENTS.md              ← 🔴 Agent đọc đầu tiên
-├── ARCHITECTURE.md        ← 🟡 Agent đọc khi cần hiểu cấu trúc
-├── PLAN.md                ← 🟢 Agent đọc khi bắt đầu phiên mới
-├── .stitch/
-│   └── DESIGN.md          ← 🔵 Agent đọc khi làm UI
+├── AGENTS.md              ← 🔴 Agent tự động đọc đầu tiên (always_on)
+├── ARCHITECTURE.md        ← 🟡 Bản đồ kiến trúc & data flow
+├── PLAN.md                ← 🟢 Trạng thái & task list
+├── DESIGN.md              ← 🔵 Design system & palette màu
+├── .agents/
+│   ├── rules/             ← ⚙️ Rules chi tiết theo glob / model_decision
+│   └── skills/            ← 🧩 Custom skills (SKILL.md)
 ├── src/
 │   └── ...
 └── package.json
@@ -364,18 +371,18 @@ english-practice-hub/
 ### 6.3 Cách prompt Agent sử dụng Context Documents
 
 **Khi bắt đầu phiên mới:**
-```
+```text
 Đọc file AGENTS.md và PLAN.md trước, sau đó tiếp tục phát triển task tiếp theo.
 ```
 
 **Khi thêm feature mới:**
-```
+```text
 Đọc AGENTS.md và ARCHITECTURE.md.
 Thêm chức năng [tên feature] theo đúng convention và kiến trúc hiện tại.
 ```
 
 **Khi fix bug:**
-```
+```text
 Đọc AGENTS.md.
 Fix bug [mô tả bug] trong file [tên file cụ thể].
 ```
@@ -406,16 +413,15 @@ graph LR
     style B3 fill:#10b981,stroke:#059669,color:#fff
 ```
 
-### Bảng so sánh token
+### Bảng so sánh lượng context động (Exploration Overhead)
 
-| Tình huống | Không có docs | Có docs | Tiết kiệm |
-|-----------|--------------|---------|-----------|
-| Agent hiểu dự án | 30,000 tokens | 500 tokens | **98%** |
-| Agent hiểu kiến trúc | 25,000 tokens | 600 tokens | **97%** |
-| Agent biết trạng thái | 15,000 tokens | 400 tokens | **97%** |
-| **Tổng mỗi phiên** | **70,000 tokens** | **1,500 tokens** | **~97%** |
+| Tình huống | Không có docs | Có docs | Hiệu quả |
+|---|---|---|---|
+| Agent hiểu dự án | Scan hàng chục file (~30,000 tokens động) | Đọc `AGENTS.md` (~500 tokens) | **Giảm mạnh bước mò mẫm** |
+| Agent hiểu kiến trúc | Mở ~15+ files (~25,000 tokens động) | Đọc `@ARCHITECTURE.md` (~600 tokens) | **Hiểu đúng ngay lập tức** |
+| Agent biết trạng thái | Đọc git log + code (~15,000 tokens động) | Đọc `@PLAN.md` (~400 tokens) | **Tiếp tục đúng task đang dở** |
 
-> 🎯 **Kết luận:** Chỉ cần dành 15-20 phút tạo Context Documents, bạn tiết kiệm **hàng trăm nghìn tokens** mỗi ngày.
+> 🎯 **Kết luận:** Chỉ cần dành 15 phút khởi tạo Context Documents (hoặc nhờ Agent quét repo 1 lần để nháp `AGENTS.md` giúp bạn), bạn tiết kiệm rất nhiều thời gian chờ đợi, giữ Context Window sạch và hạn chế tối đa tình trạng AI đoán sai convention! *(Lưu ý: tổng bill token còn bao gồm fixed overhead như system prompt & tool schemas nên việc giữ `AGENTS.md` gọn nhẹ càng quan trọng).*
 
 ---
 
@@ -427,14 +433,14 @@ graph LR
 | **AGENTS.md** | Luật chơi: tech stack, convention, do's & don'ts |
 | **ARCHITECTURE.md** | Bản đồ: cấu trúc, components, data flow |
 | **PLAN.md** | Trạng thái: đã làm, đang làm, sẽ làm |
-| **Nguyên tắc** | Ngắn gọn, rõ ràng, cập nhật thường xuyên |
-| **Tiết kiệm** | ~97% tokens so với để Agent tự scan |
+| **Nguyên tắc** | Ngắn gọn (<150 dòng), rõ ràng, cập nhật bằng `/learn` |
+| **Hiệu quả** | Giảm phần lớn token đọc thừa & tránh Agent đoán sai convention |
 
 ---
 
 ## ⏭️ Bài tiếp theo
 
-**Bài 3: Kỹ thuật Summarize Context** — Bạn sẽ học 4 kỹ thuật để giữ Agent "tỉnh táo" trong phiên làm việc dài, bao gồm Context Compaction, Handoff Document, Sliding Window, và Context Quarantine.
+[**Bài 3: Kỹ thuật Summarize Context & `/compact`, `/btw`, `/context`**](lesson-03-summarize-context-techniques.md) — Bạn sẽ học cách dùng công cụ tự động mới nhất của Antigravity để nén phiên dài, hỏi rẽ nhánh không bẩn context và cách ly context lỗi.
 
 ---
 

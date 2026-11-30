@@ -1,8 +1,8 @@
-# 📘 Bài 4: Trái tim của hệ thống: Subagents Spawning
+# 📘 Bài 5.4: Trái tim của hệ thống: Subagents Spawning & Custom Subagents
 
 > **Section:** Multi-Agent Systems & Orchestration — Hệ thống nhiều Agent phối hợp  
 > **Thời lượng:** 30-35 phút  
-> **Yêu cầu:** Đã hoàn thành Bài 3
+> **Yêu cầu:** Đã hoàn thành Bài 5.3
 
 ---
 
@@ -10,133 +10,99 @@
 
 Sau bài này, bạn sẽ:
 
-- ✅ Hiểu sâu cơ chế **Subagents** hoạt động dưới nắp máy của Antigravity 2.0
-- ✅ Nắm vững khái niệm **Context Isolation (Cô lập ngữ cảnh)** và tầm quan trọng của nó trong việc tiết kiệm chi phí
-- ✅ Phân biệt rõ ràng **Local Mode** vs **New Worktree Mode** khi bắt đầu một Agent
-- ✅ Thành thạo cách giám sát và điều khiển các Agent con thông qua **`/agents` panel**
+- ✅ Hiểu cơ chế **`invoke_subagent`**, vòng đời **3 trạng thái** (`Running`, `Idle`, `Killed`) và giới hạn phân cấp **10 levels**
+- ✅ Biết **3 Built-in Subagents** có sẵn (`research`, `browser`, `self`) và cách tạo **Custom Subagent** chuyên biệt bằng file `.agents/agents/<name>.md`
+- ✅ Nắm vững **Context Isolation** và **3 tuỳ chọn Workspace** (`inherit`, `branch`, `share`)
+- ✅ Biết cách giám sát, nhắn tin trực tiếp (`@subagent`) và xử lý quyền (**Permission Bubbling**, `Alt+J`, `Ctrl+K`)
 
 ---
 
-## 1. Trái tim của hệ thống: Subagents Spawning
+## 1. Subagents Spawning (`invoke_subagent`) & Vòng đời 3 trạng thái
 
-Trong Antigravity 2.0, khi bạn (hoặc Parent Agent) bắt đầu một nhiệm vụ phức tạp, hệ thống sẽ sử dụng công cụ hệ thống `invoke_subagent` để sinh ra (spawn) các Agent con. 
+Khi gặp tác vụ phụ có thể tách độc lập (như đọc sâu codebase, test giao diện web, hoặc chạy build kiểm tra), Parent Agent gọi tool `invoke_subagent` để sinh ra một hoặc nhiều Subagent chạy nền song song.
 
-### 1.1 Nguyên lý Phân rã Đa tầng (Nesting)
-
-Nhiệm vụ lớn sẽ được chia nhỏ thành các nhiệm vụ con theo hình cây (Tree structure). Antigravity 2.0 cho phép lồng ghép các Subagent lên tới **10 levels**:
-
-```
-Parent Agent (Cấp 1 - Orchestrator toàn hệ thống)
-   └── Subagent: API Backend (Cấp 2 - Phụ trách Backend)
-          ├── Subagent: Database Schema (Cấp 3 - Code SQL/ORM)
-          └── Subagent: Express Routes (Cấp 3 - Code API Endpoints)
-                 └── Subagent: Route Validator (Cấp 4 - Viết Zod Schema)
-```
-
-**Tại sao việc phân cấp này lại tối ưu?**
-- Mỗi cấp độ chỉ cần biết thông tin (context) của cấp độ ngay trên nó và nhiệm vụ cụ thể được giao.
-- Khi Subagent cấp 4 hoàn thành, nó trả kết quả lên cho cấp 3 và tự động tắt (terminate), giải phóng RAM/Token ngay lập tức.
+- **Giới hạn độ sâu (Nesting limit):** Hỗ trợ lồng nhau tối đa **10 cấp độ** để tránh đệ quy vô hạn tốn tài nguyên.
+- **3 trạng thái vòng đời:**
+  1. **`Running`:** Đang suy nghĩ và gọi tools. Bạn có thể bấm **Stop Subagent** (App) hoặc `k` (CLI) bất kỳ lúc nào.
+  2. **`Idle`:** Đã làm xong việc và báo cáo lại cho Parent. Điểm hay là khi nhận được tin nhắn mới qua `send_message`, nó **tự động thức dậy (`Running` lại)** với đầy đủ trí nhớ trước đó!
+  3. **`Killed`:** Bị chấm dứt vĩnh viễn; mọi Git worktree tạm của nó được dọn sạch tự động, nhưng file log `transcript.jsonl` vẫn lưu lại để kiểm tra.
 
 ---
 
-## 2. Context Isolation (Cô lập ngữ cảnh)
+## 2. Built-in Subagents & Tự tạo Custom Subagents
 
-Một trong những sai lầm lớn nhất của các hệ thống Multi-Agent tự chế (custom) là chuyển toàn bộ lịch sử chat của Parent Agent cho Subagent con. Điều này gây ra hiện tượng **Context Pollution (Ô nhiễm ngữ cảnh)**.
+### 2.1 Ba Subagent tích hợp sẵn
+- **`research`:** Tối ưu chuyên để tìm kiếm, đọc hiểu cấu trúc codebase (chỉ đọc, không sửa code).
+- **`browser`:** Mở trang web (Built-in Browser hoặc Chrome DevTools MCP), click thử luồng, kiểm tra lỗi console/network và chụp ảnh màn hình.
+- **`self`:** Bản sao trực tiếp của Agent chính với đầy đủ chỉ thị và bộ tool giống hệt.
+
+### 2.2 Tạo Custom Subagent bằng Markdown (`.agents/agents/*.md`)
+Bạn có thể tự tạo "nhân viên chuyên trách" (VD: *Security Auditor*, *Content Editor*, *SQL Reviewer*) bằng cách đặt file `.md` có YAML frontmatter ở `.agents/agents/<name>.md` (theo dự án) hoặc `~/.gemini/config/agents/<name>.md` (toàn máy):
+
+```markdown
+---
+name: security-auditor
+description: Chuyên gia rà soát lỗ hổng bảo mật, secret bị lộ và input validation. Gọi khi cần audit code trước khi merge.
+tools:
+  - view_file
+  - grep_search
+  - run_command
+subagent: true
+mainAgent: false
+model: pro
+commandExecutionPolicy: sandbox
+---
+
+# System Prompt
+Bạn là chuyên gia bảo mật phần mềm. Chỉ đọc và phân tích code, tuyệt đối không sửa file khi chưa được yêu cầu.
+1. Kiểm tra hardcoded API keys, `.env` bị lộ, hoặc lỗi SQL/XSS/Prompt Injection.
+2. Báo cáo ngắn gọn từng lỗi kèm vị trí file và cách khắc phục cụ thể.
+```
+
+> ⚠️ **Lưu ý kỹ thuật:** Khi khai báo danh sách `tools:` trong custom subagent, hãy kiểm tra đúng tên tool chuẩn (như `view_file`, `replace_file_content`, `grep_search`, `run_command`) vì viết sai tên tool có thể khiến subagent bị treo! (Hoặc có thể tạo subagent tạm thời ngay trong phiên bằng tool `define_subagent`).
+
+---
+
+## 3. Context Isolation & Workspace Options (`inherit` · `branch` · `share`)
 
 ```mermaid
 graph TD
-    subgraph "Cách tiếp cận SAI (Không cô lập)"
-        P1["Parent Chat History<br/>(100 tin nhắn chat, code thử nghiệm, thảo luận ngoài lề)"]
-        P1 -->|Chuyển toàn bộ| C1["Subagent con<br/>(Bị rối loạn thông tin, tốn token đọc lại từ đầu)"]
-    end
+    P["🎯 Parent Agent\n(Lịch sử 80 tin nhắn)"] -->|"Chỉ gửi Briefing gọn\n+ Workspace mode"| SA["🤖 Subagent Con\n(Context Window MỚI & SẠCH)"]
+    SA --> W1["inherit: Dùng chung workspace hiện tại\n(Hợp tác vụ chỉ đọc hoặc không đụng file)"]
+    SA --> W2["branch: Tạo Git Worktree cô lập\n(An toàn tuyệt đối khi sửa code song song)"]
+    SA --> W3["share: Bản sao thư mục dùng chung storage"]
 
-    subgraph "Cách tiếp cận ĐÚNG của Antigravity 2.0"
-        P2["Parent Agent"]
-        P2 -->|Chỉ trích xuất Briefing & File cần thiết| C2["Subagent con<br/>(Context cực sạch, tập trung 100% vào task mới)"]
-    end
-
-    style P1 fill:#fee2e2,stroke:#ef4444,color:#000
-    style C1 fill:#fee2e2,stroke:#ef4444,color:#000
-    style P2 fill:#ecfdf5,stroke:#10b981,color:#000
-    style C2 fill:#ecfdf5,stroke:#10b981,color:#000
+    style P fill:#fef3c7,stroke:#d97706,color:#000
+    style SA fill:#dcfce7,stroke:#16a34a,color:#000
 ```
 
-### 2.1 Lợi ích vượt trội của Context Isolation trong Antigravity:
-
-- 💸 **Tiết kiệm đến 85% chi phí (Tokens):** Subagent chỉ đọc đúng file nó cần sửa và phần mô tả ngắn gọn (briefing) từ parent.
-- ⚡ **Tốc độ phản hồi cực nhanh:** Nhờ dung lượng context nhỏ, subagents có thể phân tích và sinh code trong vài giây.
-- 🎯 **Độ chính xác cao:** Không bị xao nhãng bởi các cuộc thảo luận cũ của user và parent agent.
+- **Context Isolation:** Subagent **KHÔNG kế thừa** lịch sử chat dài dằng dặc của Parent Agent. Nó bắt đầu với tờ giấy trắng + bản tóm tắt nhiệm vụ gọn gàng → nhanh hơn, chính xác hơn và tránh Context Pollution.
 
 ---
 
-## 3. Khởi chạy Agent: Local Mode vs New Worktree Mode
+## 4. Giám sát, Nhắn tin trực tiếp & Permission Bubbling
 
-Khi bạn tạo một cuộc hội thoại mới và giao việc cho Agent trong Antigravity 2.0, một cửa sổ modal sẽ hiện lên yêu cầu bạn chọn **Mode**. Đây là quyết định kiến trúc cực kỳ quan trọng:
-
-```
-  ┌────────────────────────────────────────────────────────┐
-  │  🚀 BOOT UP AGENT                                      │
-  ├────────────────────────────────────────────────────────┤
-  │  Chọn chế độ hoạt động cho Agent của bạn:              │
-  │                                                        │
-  │  [ Local Mode ]                                        │
-  │  - Hoạt động trực tiếp trên thư mục làm việc hiện tại. │
-  │  - Phù hợp cho task nhỏ, sửa nhanh, debug nhanh.      │
-  │                                                        │
-  │  [ New Worktree Mode ]  (Khuyên dùng cho Multi-Agent)   │
-  │  - Tạo một nhánh Git Worktree cô lập hoàn toàn.        │
-  │  - Chạy an toàn background, không lo xung đột file.   │
-  └────────────────────────────────────────────────────────┘
-```
-
-### Bảng so sánh chi tiết:
-
-| Tiêu chí | 🏠 Local Mode | 🌲 New Worktree Mode (Khuyên dùng) |
-|---|---|---|
-| **Thư mục hoạt động** | Trực tiếp trên project folder hiện tại của bạn. | Trong một thư mục Git Worktree ẩn và cô lập. |
-| **Xử lý file song song** | Dễ bị ghi đè hoặc xung đột file nếu nhiều agents chạy cùng lúc. | An toàn tuyệt đối. Mỗi agent/subagent sửa trên worktree riêng. |
-| **Tác động tới code của bạn** | Code thay đổi ngay lập tức trên màn hình IDE của bạn. | Chỉ thay đổi khi bạn phê duyệt (Approve) và Merge code vào main branch. |
-| **Trải nghiệm lập trình** | Phù hợp khi bạn muốn ngồi quan sát và xem Agent sửa code trực tiếp. | Hoàn hảo khi bạn muốn giao task dài chạy ngầm (background) rồi đi uống cafe. |
-
----
-
-## 4. `/agents` panel — Dashboard giám sát real-time
-
-Khi hệ thống bắt đầu chạy Multi-Agent, bạn cần một nơi để kiểm soát dòng chảy công việc. Antigravity 2.0 cung cấp giao diện trực quan **`/agents` panel**:
-
-```mermaid
-graph LR
-    User["👤 User"] <--> Panel["🎛️ /agents Panel<br/>(Bàn điều khiển trung tâm)"]
-    Panel -->|Giám sát logs| SA1["🤖 Subagent A (Frontend)"]
-    Panel -->|Truyền input/xác thực| SA2["🤖 Subagent B (Backend)"]
-    Panel -->|Kill task / dừng| SA3["🤖 Subagent C (QA)"]
-
-    style Panel fill:#f0f9ff,stroke:#0086c9,color:#000
-```
-
-### Các tính năng chính trong `/agents` panel:
-
-1. **Inbox-style Notifications:** Khi một Subagent cần quyền đọc ghi file đặc biệt hoặc cần bạn xác nhận thiết kế giao diện (qua `/browser` screenshot), panel sẽ hiển thị thông báo để bạn phê duyệt.
-2. **Real-time Live Logs:** Bạn có thể click vào từng Subagent đang chạy để xem chi tiết nó đang gọi tool gì, đang đọc file nào và đang nghĩ gì (Thinking process).
-3. **Task Cancellation (Kill Command):** Nếu phát hiện Subagent đang đi sai hướng hoặc bị lặp vô hạn (looping), bạn có thể click nút **Kill** để dừng ngay lập tức nhằm tránh lãng phí token.
-4. **Artifacts Integration:** Xem nhanh các file trạng thái của subagents như `implementation_plan.md` hay `task.md` được cập nhật liên tục theo thời gian thực.
+1. **Kế thừa an toàn:** Subagent tự động kế thừa các ranh giới `Deny > Ask > Allow` và cài đặt Sandbox từ Parent Agent — nó không thể "vượt rào" chạy lệnh bị Parent cấm!
+2. **Permission Bubbling:** Nếu Subagent cần quyền đọc file ngoài workspace hoặc chạy lệnh ngoài Sandbox, yêu cầu sẽ tự động nổi lên để bạn duyệt:
+   - **Trên App:** Mở subagent từ **Overview > Subagents** (hoặc thẻ Agent) và bấm Allow/Deny hoặc gõ nhắn chỉ thị trực tiếp cho riêng nó.
+   - **Trên CLI:** Nhấn **`Alt + J`** để nhảy thẳng tới subagent đang chờ duyệt, hoặc **`Ctrl + K`** để duyệt nhanh ngay tại màn hình chính, hoặc nhắn thẳng bằng cú pháp `@<tên-subagent> <lệnh>`.
 
 ---
 
 ## 📝 Tóm tắt bài học
 
-| Khái niệm | Bài học cốt lõi |
+| Khái niệm | Ghi nhớ cốt lõi |
 |---|---|
-| **`invoke_subagent`** | Công cụ dùng để spawn Agent con, hỗ trợ lồng nhau lên đến 10 cấp. |
-| **Context Isolation** | Giữ context sạch sẽ cho Agent con, giúp tăng 85% độ chính xác và tiết kiệm token. |
-| **Worktree Mode** | Tạo nhánh Git độc lập để chạy nhiều Agent cùng lúc mà không lo xung đột code. |
-| **`/agents` panel** | Trung tâm giám sát và điều khiển toàn bộ vòng đời của các subagents. |
+| **`invoke_subagent`** | Sinh subagent chạy nền (tối đa 10 cấp), trạng thái `Running` / `Idle` / `Killed`. |
+| **Built-in & Custom** | Có sẵn `research`, `browser`, `self`; tự định nghĩa thêm trong `.agents/agents/*.md`. |
+| **Workspace Isolation** | Chọn `inherit`, `branch` (Git worktree cô lập), hoặc `share`. |
+| **Permission Bubbling** | Subagent kế thừa Sandbox/Permissions; duyệt nhanh qua Overview (App) hoặc `Alt+J`/`Ctrl+K` (CLI). |
 
 ---
 
 ## ⏭️ Bài tiếp theo
 
-**[Bài 5: Demo: Subagents — Quy Trình Phối Hợp Của Một AI Software Team](lesson-05-demo-subagents.md)** — Chúng ta sẽ bắt tay vào thực hành! Bạn sẽ quan sát cách giao một task siêu lớn cho Agent, xem cách nó tự động phân chia công việc thành các Subagents, cách nó tạo ra các Artifacts (`implementation_plan.md`, `task.md`) và cách bạn phê duyệt kế hoạch đó.
+**[Bài 5.5: Demo Multi-Agent Team Thực Chiến với `/swarm` (và Giới thiệu `/boost`, `/teamwork`)](lesson-05-demo-subagents.md)** — Thực hành dựng dự án Kanban Board bằng **`/swarm`** với bảng tin công khai và `@verifier` phản biện chéo độc lập!
 
 ---
 

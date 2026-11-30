@@ -6,6 +6,20 @@ Format dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.0.0] — 2026-11-27
+
+### 🚀 Major Curriculum Upgrade & Full Lesson Completion (Late-2026 Antigravity Alignment)
+
+#### Added
+- **Full Lesson Content:** Completed all missing detailed lessons for **Section 1** (5 lectures), **Section 2** (9 lectures), **Section 3** (4 lectures), **Section 4** (added `lesson-05-knowledge-items-memory.md`), **Section 6** (6 lectures), and **Section 7** (lessons `03`–`09` + `demo/README.md`).
+- **New Antigravity Capabilities Covered:** 4 Surfaces (App with *Software Engineering* & *Knowledge Work* layouts, CLI `agy`, 6+ IDE Extensions + ACP, Python SDK), Gemini 4 Neon/Carbon/Hydrogen & Claude 5.5, **Orchestrator**, **`/swarm`**, **`/boost`**, **`/teamwork`**, **Dynamic Workflows (`/run-workflow`)**, **Built-in Browser (`v2.30.0+`)**, **`/generative_ui`**, **`/compact`**, **`/btw`**, **`/context`**, **`/learn`**, **`/automation` + Sidecars**, **Marketplace Plugins**, **MCP Apps (`ui://`)**, **Google Developer Knowledge MCP**, **Lifecycle Hooks (`hooks.json`)**, **Permissions & Terminal Sandbox**, **Remote Agents & Remote Control**.
+- **2026 AI Engineering Practices:** Spec-Driven Development (EARS + Acceptance Criteria), Harness Engineering, 3-Layer Verification Loop, Cross-model `@verifier`, Indirect Prompt Injection defense, Least Privilege MCP, and AAIF Protocol Map (`MCP – ACP – A2A`).
+
+#### Changed & Removed
+- **Non-Developer Inclusive:** Updated Section 0, Section 1, `README.md`, `ROADMAP.md`, and `udemy-course-info.txt` to welcome both Non-Developers (*Knowledge Work*) and Developers.
+- **UI Design Workflow Modernization:** Replaced legacy external UI design tool workflow with Antigravity-native `/generative_ui` + `DESIGN.md` + Built-in Browser (plus optional Figma/Canva Marketplace plugins).
+- **Updated Deprecated Features & Tooling:** Replaced Legacy Workflows (`.agents/workflows/*.md`) with **Agent Skills (`agentskills.io`, `/migrate-workflows`)** and **Dynamic Workflows (`/run-workflow`)**; updated Node.js LTS guidance from EOL v20 to v24/v26 LTS; fixed all broken local/relative links across the repository.
+
 ## [1.1.0] — 2026-07-13
 
 ### 🔄 Curriculum Synchronization

@@ -86,6 +86,15 @@ Mục tiêu là tạo ra một môi trường liền mạch (seamless), không g
 ---
 
 ## 6. Out of Scope (V1) (Nằm ngoài phạm vi phiên bản 1)
-- Tài khoản người dùng (user accounts), đồng bộ hóa đám mây (cloud sync) và biểu đồ lịch sử làm việc.
+- Tài khoản người dùng (user accounts), đồng bộ hóa đám mây (cloud sync) và biểu đồ lịch sử làm việc *(sẽ bổ sung ở V2 — Bài 7.9–7.10)*.
 - Không gian làm việc chung (collaborative workspaces - phòng học tập chung).
 - Tích hợp trực tiếp Spotify/Apple Music (do giới hạn API và yêu cầu xác thực người dùng).
+
+---
+
+## 7. Acceptance Criteria (Tiêu chí Nghiệm thu — SDD Checklist)
+- [ ] **Pomodoro Timer:** KHI hết giờ Focus 25:00, hệ thống PHẢI phát âm thanh chime (hoặc fallback Web Audio beep nếu trình duyệt chặn autoplay), nhấp nháy tiêu đề tab và chuyển chế độ đúng.
+- [ ] **Ambient Mixer:** KHI kéo thanh âm lượng > 0 lần đầu, kênh âm thanh PHẢI phát lặp mượt mà và nút Master Mute PHẢI tắt/bật toàn bộ kênh ngay lập tức.
+- [ ] **Daily Todo:** KHI reload trang ở ngày mới (so sánh theo local timezone), danh sách công việc ngày cũ PHẢI tự động được làm mới/dọn sạch.
+- [ ] **YouTube Player:** KHI dán URL YouTube hợp lệ (dạng `watch?v=`, `youtu.be/`, hoặc `playlist?list=`), widget PHẢI trích xuất đúng ID và load trình phát; KHI URL lỗi, hiển thị thông báo tiếng Việt rõ ràng.
+- [ ] **UI & Quality:** Không có lỗi Console đỏ và không bị tràn màn hình ngang (horizontal overflow) ở cả Desktop (1440px) và Mobile (390px).

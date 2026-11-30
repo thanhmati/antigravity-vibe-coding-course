@@ -1,9 +1,9 @@
-# 🎬 Bài 6: Demo — Slash Commands: /goal, /grill-me, /browser
+# 🎬 Bài 5.6: Demo Slash Commands: `/plan /grill-me`, `/goal`, `/browser`, `/schedule` & `/automation`
 
 > **Section:** Multi-Agent Systems & Orchestration — Hệ thống nhiều Agent phối hợp  
-> **Thời lượng:** 40-45 phút  
+> **Thời lượng:** 45 phút  
 > **Loại:** 🎬 Thực hành / Demo  
-> **Yêu cầu:** Đã hoàn thành Bài 5
+> **Yêu cầu:** Đã hoàn thành Bài 5.5
 
 ---
 
@@ -11,142 +11,130 @@
 
 Sau bài thực hành này, bạn sẽ:
 
-- ✅ Làm chủ bộ bốn Slash Commands mạnh mẽ nhất của Antigravity 2.0 dành cho gói Pro: **`/goal`**, **`/grill-me`**, **`/browser`**, và **`/schedule`**
-- ✅ Biết cách chạy một tác vụ hoàn toàn tự động (autonomous) không gián đoạn bằng **`/goal`**
-- ✅ Hiểu cách dùng **`/grill-me`** để thiết lập quy chuẩn và làm rõ yêu cầu, hạn chế tối đa việc hiểu sai đề bài
-- ✅ Ứng dụng công cụ **`/browser`** để Agent tự tương tác và kiểm thử giao diện trực quan trên trình duyệt Chrome
-- ✅ Thiết lập được lịch trình tự động bằng lệnh **`/schedule`** (chạy một lần hoặc lặp lại theo cron)
+- ✅ Sử dụng nhuần nhuyễn combo **`/plan /grill-me`** để phỏng vấn làm rõ yêu cầu trước khi làm
+- ✅ Chạy tác vụ dài hoàn toàn tự động bằng **`/goal`** (Autonomous Loop)
+- ✅ Thành thạo **`/browser`** với **Built-in Browser (`v2.30.0+`)** (zero setup cho tài khoản cá nhân) và biết khi nào dùng **Chrome DevTools MCP** (CLI & Enterprise)
+- ✅ Phân biệt chính xác cú pháp và phạm vi của **`/schedule`** (trong cuộc trò chuyện hiện tại) với **`/automation` + Sidecars (`sidecar.json`)** (chạy nền vĩnh viễn ngay cả khi đóng app/conversation)
 
 ---
 
-## 1. `/goal` — Kích hoạt Chế độ Tự động hóa Không giới hạn
+## 1. `/plan /grill-me` — Phỏng vấn & Lên Kế Hoạch trước khi làm
 
-Bình thường khi bạn chat với Agent, sau mỗi bước hoặc khi gặp phân vân, Agent sẽ dừng lại và hỏi ý kiến của bạn. Điều này rất tốt để kiểm soát chất lượng, nhưng lại gây phiền phức khi bạn muốn giao một task dài và không muốn ngồi canh màn hình.
+Nếu bạn giao một đề bài còn mơ hồ, Agent sẽ tự đoán phần còn thiếu — rất dễ lệch ý. Combo **`/plan /grill-me`** bắt Agent làm 2 việc liên tiếp:
+1. **`/grill-me`:** Khoan đụng vào file, đặt các câu hỏi sắc bén làm rõ từng ngóc ngách yêu cầu.
+2. **`/plan`:** Gom toàn bộ câu trả lời của bạn thành **Implementation Plan Artifact** để bạn duyệt trước khi chạy.
 
-> **`/goal`** là lệnh biến Agent thành một thực thể **tự trị hoàn toàn (autonomous)**. Nó sẽ tự động lặp lại quy trình: **Lập kế hoạch ──▶ Thực thi ──▶ Chạy thử nghiệm ──▶ Debug tự động** cho đến khi đạt được mục tiêu cuối cùng mới dừng lại.
+### Ví dụ thực hành (dùng được cho cả Non-Dev & Dev):
+```text
+/plan /grill-me Thêm tính năng Reset Password (hoặc Form Đăng Ký Tư Vấn có gửi tài liệu tự động) cho hệ thống hiện tại.
+```
+Bạn trả lời ngắn gọn từng ý (1, 2, 3...) → Agent xuất bản kế hoạch rõ từng file sẽ tạo/sửa và cách kiểm thử → Bạn bấm **Proceed** là xong!
+
+---
+
+## 2. `/goal` — Chế độ Tự trị Hoàn toàn (Autonomous Loop)
+
+Khi bạn đã có specs rõ ràng và muốn giao một mục tiêu lớn để Agent tự **Lập kế hoạch → Thực thi → Chạy kiểm thử → Tự debug** cho tới khi đạt chuẩn mà không dừng lại hỏi lặt vặt:
 
 ```mermaid
 graph TD
-    User["🗣️ /goal [Mục tiêu lớn]"] --> Plan["📝 Agent tự lên kế hoạch"]
-    Plan --> Exec["💻 Agent tự sửa code"]
-    Exec --> Test["🧪 Agent tự chạy test suite"]
-    Test --> Check{Test có PASS không?}
-    Check -- "❌ FAIL" --> Debug["🔧 Agent tự phân tích lỗi & sửa code"]
+    User["🗣️ /goal [Mục tiêu rõ ràng + Tiêu chí pass]"] --> Plan["📝 Tự lập kế hoạch"]
+    Plan --> Exec["💻 Sửa code / tài liệu"]
+    Exec --> Test["🧪 Tự chạy kiểm thử & /browser"]
+    Test --> Check{"Đạt mục tiêu?"}
+    Check -- "❌ Chưa" --> Debug["🔧 Tự đọc lỗi & sửa"]
     Debug --> Test
-    Check -- "✅ PASS" --> Done["🏆 Hoàn thành & tạo walkthrough.md"]
+    Check -- "✅ Đạt" --> Done["🏆 Tạo Verification Report"]
 
-    style User fill:#f0f9ff,stroke:#0086c9,color:#000
-    style Check fill:#fff7ed,stroke:#c2410c,color:#000
-    style Done fill:#ecfdf3,stroke:#12b76a,color:#000
+    style User fill:#dbeafe,stroke:#2563eb,color:#000
+    style Check fill:#fef3c7,stroke:#d97706,color:#000
+    style Done fill:#dcfce7,stroke:#16a34a,color:#000
 ```
 
-### Kịch bản thực chiến với `/goal`:
-Bạn gõ vào thanh chat:
-```bash
-/goal Refactor toàn bộ API layer — thêm error handling chặt chẽ, kiểm tra input validation bằng Zod schema cho mọi endpoints và viết Unit Tests.
+```text
+/goal Refactor toàn bộ API layer — thêm validation bằng Zod cho mọi endpoints, viết unit tests, chạy npm test và npm run typecheck xác nhận pass 100%.
 ```
-
-- **Quan sát:** Agent sẽ không dừng lại để hỏi bạn từng dòng code. Nó tự tạo file plan, tự động chạy qua từng endpoint, tự chạy test suite. Nếu test báo lỗi, nó tự đọc log lỗi, tự sửa code của mình và chạy lại test cho đến khi mọi thứ xanh lè!
-- **Kết quả:** Sau khoảng 10-15 phút chạy ngầm, bạn nhận được một Pull Request hoàn chỉnh kèm báo cáo test thành công vượt mong đợi.
 
 ---
 
-## 2. `/grill-me` — Phỏng vấn Thiết kế & Align yêu cầu
+## 3. `/browser` & Built-in Browser — Kiểm thử Giao diện Trực quan
 
-Có bao giờ bạn đưa ra một yêu cầu quá ngắn gọn và Agent tự viết code theo ý nó, dẫn tới kết quả không đúng mong muốn của bạn chưa? Để khắc phục đó, hãy dùng `/grill-me` trước khi code.
+### Cập nhật lớn từ Antigravity App `v2.30.0+`:
+Trước đây, `/browser` luôn bắt bạn phải cài Chrome và bật Remote Debugging phức tạp. Giờ đây:
+- **Trên Antigravity App (Tài khoản Google cá nhân `v2.30.0+`):** Có sẵn **Built-in Browser** ngay trong Side Panel — **0 cần cài Chrome, 0 cần cấu hình**!
+  - Chỉ cần nói tự nhiên (VD: *"Mở http://localhost:3000 kiểm tra nút đăng nhập và màn hình 390px"*) hoặc gõ `/browser ...`, Agent tự mở tab trong Built-in Browser.
+  - Hỗ trợ **nhiều browser subagents chạy song song** ở các tab độc lập (con trỏ động hiển thị thao tác live, không cướp chuột/bàn phím của bạn!).
+  - Có nút đỏ **Stop** để bạn **giành quyền điều khiển (takeover)** bất kỳ lúc nào (VD: tự nhập mật khẩu đăng nhập 2FA rồi nhắn *"Signed in, continue"*).
+  - **Bảo vệ an toàn tích hợp sẵn:** Cách ly `localhost` theo từng port (`localhost:3000` ≠ `localhost:8080`), tự che (mask) trang đăng nhập/thanh toán khỏi model, chặn tải file thực thi `.exe`/`.dmg`/`.sh`!
+- **Trên Antigravity CLI (`agy`) & Tài khoản Doanh nghiệp (Enterprise):** `/browser` kết nối với **Google Chrome (`v144+`)** qua **Chrome DevTools MCP** (bật ở `chrome://inspect/#remote-debugging`), hỗ trợ thêm **Lighthouse audit**, **Performance trace**, và quay video **MP4**.
 
-> **`/grill-me` (Phỏng vấn tôi đi!)** đặt Agent vào trạng thái "chủ động đặt câu hỏi". Nó sẽ từ chối viết code ngay lập tức, thay vào đó phân tích các điểm mơ hồ trong đề bài của bạn và đưa ra một danh sách các câu hỏi sâu sắc để hai bên cùng thống nhất.
-
+### Câu lệnh mẫu thực hành:
+```text
+/browser Mở http://localhost:5173, thử chuyển sang màn hình mobile 390px, bấm mở menu điều hướng và tạo 1 công việc mới, kiểm tra có lỗi console hoặc tràn màn hình ngang không và chụp ảnh báo cáo.
 ```
-💬 Khởi động:
-"/grill-me Thêm tính năng Reset Password cho hệ thống."
-
-🤖 Agent phản hồi:
-"Để xây dựng tính năng này chuẩn nhất, tôi cần bạn làm rõ 4 điểm sau:
- 1. Chúng ta sẽ gửi mã khôi phục qua Email hay SMS?
- 2. Mã OTP này nên có hiệu lực trong bao lâu (ví dụ: 5 phút, 15 phút)?
- 3. Khi người dùng click vào link reset, họ sẽ thực hiện trên một trang riêng biệt (Page) hay mở một cửa sổ nhỏ (Modal)?
- 4. Bạn đã có sẵn template email gửi đi chưa, hay tôi tự thiết kế?"
-```
-
-### Cách thực hành:
-- Bạn chỉ cần gõ câu trả lời ngắn gọn cho từng câu hỏi (ví dụ: "1. Email, 2. 10 phút, 3. Trang riêng, 4. Hãy tự tạo template đơn giản bằng Tailwind").
-- Agent sẽ thu thập các câu trả lời này, kết hợp với cấu trúc dự án hiện tại để tạo ra một bản `implementation_plan.md` chuẩn xác đến 99%, không còn bất kỳ sự mơ hồ nào.
 
 ---
 
-## 3. `/browser` — Tự động hóa kiểm thử giao diện (Visual QA)
+## 4. `/schedule` vs `/automation` (+ Sidecars) — Đừng nhầm lẫn!
 
-Viết code backend hay test logic thì dễ, nhưng làm thế nào để AI biết giao diện nó viết ra có bị méo, bị lệch nút, hay bị che mất chữ trên thực tế hay không? Đó là lúc bạn cần đến lệnh `/browser`.
+Đây là 2 lệnh hẹn lịch rất mạnh nhưng phục vụ 2 mục đích hoàn toàn khác nhau:
 
-> Lệnh **`/browser`** cho phép Agent tự khởi chạy một trình duyệt Chrome ngầm trên máy của bạn (hoặc sandbox), truy cập vào trang web đang chạy thử nghiệm, tự động tương tác (click, điền form) và chụp ảnh màn hình (screenshot) để tiến hành phân tích giao diện trực quan.
-
-```
-          🤖 Agent chạy lệnh /browser
-                       │
-                       ▼
-       🌐 Tự động mở Chrome ngầm & truy cập http://localhost:5173
-                       │
-                       ▼
-      🖱️ Tự động click vào nút "Login" -> Điền username/password
-                       │
-                       ▼
-    📸 Chụp ảnh màn hình (Screenshot) -> Phân tích bố cục bằng Vision
-                       │
-                       ▼
-     🔍 Kiểm tra xem nút có bị đè chữ không -> Báo cáo kết quả
-```
-
-### Kịch bản thực tế:
-1. Agent vừa code xong trang Login.
-2. Nó gọi công cụ browser để truy cập `http://localhost:5173/login`.
-3. Nó điền thử form: nhập email sai định dạng → chụp ảnh màn hình để kiểm tra xem thông báo lỗi màu đỏ có xuất hiện đúng vị trí và có dễ đọc không.
-4. Nó điền đúng email/password → nhấn Login → chụp ảnh màn hình trang Dashboard để xác nhận đã đăng nhập thành công.
-
----
-
-## 4. `/schedule` — Hẹn giờ & Lên lịch trình tự động
-
-Một tính năng cực kỳ mạnh mẽ dành cho các tác vụ lặp đi lặp lại hoặc giám sát hệ thống là **`/schedule`** (Hẹn giờ/Đặt lịch). Lệnh này giúp bạn thiết lập các công việc chạy ngầm theo thời gian mà không cần can thiệp thủ công.
-
-Nó hỗ trợ 2 chế độ hoạt động chính:
-
-### Chế độ 1: One-shot timer (Hẹn giờ chạy 1 lần)
-Sử dụng khi bạn muốn hẹn giờ một công việc diễn ra sau một khoảng thời gian chờ đợi (ví dụ: đợi build code hoặc kiểm tra deploy).
-- **Cú pháp:** `/schedule DurationSeconds=300, Prompt="Hãy check xem trang web đã deploy xong chưa và báo cáo lại."`
-- **Hoạt động:** Sau 300 giây (5 phút), Agent sẽ được đánh thức để thực thi prompt được giao.
-
-### Chế độ 2: Recurring cron (Chạy định kỳ lặp lại)
-Sử dụng cú pháp tiêu chuẩn 5 trường của Cron (phút, giờ, ngày, tháng, thứ) để tự động hóa các tác vụ lặp đi lặp lại.
-- **Cú pháp:** `/schedule CronExpression="*/15 * * * *", Prompt="Chạy linter và unit tests để kiểm tra xem có lỗi cú pháp nào mới không."`
-- **Hoạt động:** Hệ thống sẽ tự động kích hoạt Agent chạy ngầm tác vụ này mỗi 15 phút.
-
----
-
-## 📊 Bảng so sánh: Chọn lệnh nào cho tình huống nào?
-
-| Bạn muốn làm gì? | Lệnh phù hợp | Cơ chế hoạt động |
+| Tiêu chí | **`/schedule`** | **`/automation`** *(+ Sidecars)* |
 |---|---|---|
-| **Sửa nhanh, thảo luận từng bước** | `Chat thông thường` | Hỏi-đáp từng lượt, dừng lại sau mỗi câu trả lời để chờ user. |
-| **Giao việc lớn, tự chạy tự debug khi bạn bận** | **`/goal`** | Chạy lặp liên tục (autonomous loop) cho đến khi hoàn thành mục tiêu. |
-| **Làm rõ yêu cầu, thống nhất thiết kế trước khi code** | **`/grill-me`** | Phỏng vấn ngược lại user để xóa bỏ mọi điểm mơ hồ trong đề bài. |
-| **Kiểm tra xem giao diện web hiển thị có chuẩn không** | **`/browser`** | Mở trình duyệt Chrome, tương tác và chụp ảnh màn hình để QA. |
-| **Hẹn giờ hoặc chạy lặp lại định kỳ** | **`/schedule`** | Đặt one-shot timer hoặc recurring cron để chạy tác vụ tự động. |
+| **Phạm vi sống** | Chỉ sống **trong cuộc trò chuyện hiện tại** | **Bền vững vĩnh viễn** ngay cả khi đóng cuộc trò chuyện! |
+| **Ngữ cảnh (Context)** | Đánh thức lại Agent đang làm dở với đầy đủ trí nhớ phiên này | Mỗi lần chạy mở một **phiên mới hoàn toàn** |
+| **Cách tạo** | Gõ `/schedule <thời gian tự nhiên hoặc cron> <việc cần làm>` | Gõ `/automation <lịch & việc>` (hoặc tab **Automations > Create with Prompt**) |
+| **Nơi lưu trữ** | Tool call `schedule` trong phiên | `~/.gemini/config/sidecars/<id>/sidecar.json` (dùng `agentapi`) |
+| **Phù hợp nhất cho** | Đợi CI/deploy 10 phút nữa kiểm tra lại; kiểm tra mỗi 5 phút trong lúc đang code | Báo cáo sáng thứ 2 hàng tuần; quét PR/Issue lỗi mỗi tối |
+
+### 4.1 Cú pháp thực tế của `/schedule` (Viết tự nhiên, KHÔNG gõ tên biến code!)
+*(Lưu ý: `DurationSeconds` hay `CronExpression` là tên tham số nội bộ của tool `schedule`; khi gõ lệnh `/schedule` trong ô chat, bạn chỉ cần viết bằng ngôn ngữ tự nhiên hoặc cron 5 trường bình thường!)*
+
+**One-shot timer (Hẹn giờ 1 lần):**
+```text
+/schedule in 10 minutes, check whether the staging deploy finished and summarize any errors
+```
+*(Mẹo: Bạn còn có thể nói *"wait up to 5 minutes for the test subagent to report back, then check results"* — Agent sẽ tự cài `TimerCondition` để huỷ timer sớm ngay khi subagent xong!)*
+
+**Recurring cron (Lặp lại trong phiên):**
+```text
+/schedule every 5 minutes for the next 30 minutes, check CI status for PR #42 and tell me when it turns green
+```
+*(Quản lý/huỷ schedule: hỏi thẳng Agent *"list or cancel active schedules"*, hoặc bấm `/tasks` trên CLI rồi nhấn `k`).*
+
+### 4.2 Tạo tác vụ chạy nền vĩnh viễn với `/automation`
+```text
+/automation every Monday at 9am Asia/Ho_Chi_Minh, check open GitHub pull requests and summarize any failing checks
+```
+Agent sẽ hỏi bạn xác nhận múi giờ (`CRON_TZ=Asia/Ho_Chi_Minh`), chạy thử 1 lần để ghi nhận đúng quyền tối thiểu vào `agent_permissions` trong `sidecar.json`, rồi lưu ở trạng thái **Paused** trong tab **Automations** để bạn xem lại và bật lên!
+
+---
+
+## 📊 Bảng tổng hợp: Chọn lệnh nào cho tình huống nào?
+
+| Tình huống | Lệnh chuẩn |
+|---|---|
+| Yêu cầu còn mơ hồ, sợ hiểu nhầm | **`/plan /grill-me <task>`** |
+| Giao việc lớn chạy tự động từ đầu đến cuối | **`/goal <task>`** |
+| Kiểm thử giao diện web, responsive, console errors | **`/browser <task>`** (hoặc nói tự nhiên trên App) |
+| Dựng nhanh sơ đồ, dashboard, prototype tương tác | **`/generative_ui <mô tả>`** |
+| Chia việc rộng cho nhiều worker + `@verifier` trên bảng tin | **`/swarm <task>`** |
+| Chờ 5–10 phút kiểm tra lại trong phiên đang mở | **`/schedule in 5 minutes, ...`** |
+| Tự động hoá báo cáo/kiểm tra định kỳ hàng ngày/tuần | **`/automation <lịch & việc>`** |
 
 ---
 
 ## 📝 Tóm tắt bài học
 
-- **`/goal`** là công cụ tối thượng cho tự động hóa (Autonomous Coding), tiết kiệm thời gian ngồi canh Agent.
-- **`/grill-me`** giúp align tư duy giữa người và máy trước khi code, giảm 90% lỗi do hiểu nhầm đề bài.
-- **`/browser`** mang lại khả năng "nhìn" cho Agent, giúp kiểm thử giao diện thực tế một cách trực quan sinh động.
-- **`/schedule`** giúp hẹn giờ hoặc thiết lập lịch định kỳ (cron) để tự động hóa các tác vụ lặp đi lặp lại hoặc kiểm tra hệ thống.
+- **`/plan /grill-me`** giúp xoá bỏ 90% lỗi hiểu nhầm trước khi bắt tay vào làm.
+- **Built-in Browser (`v2.30.0+`)** giúp tài khoản cá nhân kiểm thử trực quan ngay trong Side Panel không cần cài đặt gì thêm.
+- Nhớ phân biệt **`/schedule`** (tạm thời trong 1 conversation, gõ bằng ngôn ngữ tự nhiên) với **`/automation`** (chạy nền độc lập qua `sidecar.json`).
 
 ---
 
 ## ⏭️ Section tiếp theo
 
-**[Section 6: Model Context Protocol (MCP) — Kết nối AI Agents với External System](../section-06-mcp/README.md)** — Bạn sẽ được tìm hiểu về giao thức MCP (Model Context Protocol), giúp mở rộng khả năng của AI Agent để gọi tool, kết nối database và các API bên ngoài.
+**[Section 6 · Model Context Protocol (MCP), Hooks, Plugins & AI Agent Security →](../section-06-mcp/README.md)** — Kết nối AI Agent với thế giới bên ngoài (GitHub, Supabase, Google Docs, Developer Knowledge), cài Plugins, viết Lifecycle Hooks và làm chủ bảo mật AI Agent!
 
 ---
 

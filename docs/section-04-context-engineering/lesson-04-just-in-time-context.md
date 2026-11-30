@@ -12,9 +12,9 @@ Sau bài này, bạn sẽ:
 
 - ✅ Hiểu rõ tác hại của **Context Inflation** (Bùng nổ context) gây nhiễu Agent.
 - ✅ Làm chủ nguyên tắc **"Minimal Viable Context" (MVC)** để tối ưu hóa token.
-- ✅ Thành thạo kỹ thuật **Targeted File References** và chỉ định dòng code chính xác.
+- ✅ Thành thạo kỹ thuật **`@-mentions`** và **Quote (`Cmd/Ctrl + L`)** trong Antigravity thay cho copy-paste hay đếm dòng thủ công.
 - ✅ Thiết kế mô hình **Layered Context** (Context phân tầng) 3 lớp cho mọi task.
-- ✅ Biết cách viết **Smart Prompts** và tận dụng **Rules/Instructions** để tiết kiệm 50% - 80% token.
+- ✅ Biết cách viết **Smart Prompts** và tận dụng **Rules/Instructions** để cắt giảm tối đa lượng token đọc thừa.
 - ✅ Tự tin thực hành kiểm soát token cost mà không ảnh hưởng tới chất lượng code.
 
 ---
@@ -25,7 +25,7 @@ Sau bài này, bạn sẽ:
 
 Khi làm việc với các Agent AI tiên tiến như Antigravity, chúng ta thường có xu hướng cực đoan: **Sợ Agent thiếu hiểu biết nên nạp tất cả mọi thứ vào prompt**.
 
-```
+```text
 🗣️ Ví dụ prompt tệ:
 "Tôi đang phát triển dự án này. Hãy đọc toàn bộ code của dự án và tìm giúp tôi tại sao khi bấm vào nút 'Luyện tập' ở trang chủ nó không chuyển hướng sang trang Quiz. Tôi không nhớ file đó ở đâu, bạn tự tìm nhé."
 ```
@@ -60,7 +60,7 @@ graph TD
 
 Thay vì mang cả thư viện tài liệu đi thi, bạn chỉ mang đúng trang giấy chứa công thức cần dùng.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                    CONTEXT WINDOW                       │
 │                                                         │
@@ -90,24 +90,23 @@ Thay vì mang cả thư viện tài liệu đi thi, bạn chỉ mang đúng tran
 
 Đây là kỹ thuật cơ bản nhất nhưng lại đem lại hiệu quả tiết kiệm token lớn nhất.
 
-### 3.1 Sử dụng đường dẫn file chính xác
+### 3.1 Sử dụng `@`-mentions (Gửi đường dẫn, không dump cả file!)
 
-Thay vì để Agent tự đoán file nào cần sửa, hãy **chỉ rõ đường dẫn tuyệt đối hoặc tương đối** của file đó trong prompt. Trong các IDE tích hợp AI như Antigravity, bạn có thể dùng ký tự `@` để tạo liên kết trực tiếp tới file.
+Trong Antigravity App và CLI, gõ ký tự **`@`** sẽ gợi ý tên file, thư mục, rule hoặc cuộc hội thoại cũ. Điểm thông minh của `@` là **chỉ truyền đường dẫn file** vào prompt (không dán nguyên nội dung file), giúp Agent tự mở đọc đúng phần cần thiết mà không làm rác lịch sử chat.
 
 - **Prompt kiểu cũ:** _"Sửa lỗi nút Timer không đếm ngược"_
-- **Prompt kiểu JIT:** _"Sửa lỗi Timer không đếm ngược trong file `src/components/Timer.tsx`"_
+- **Prompt kiểu JIT:** _"Sửa lỗi Timer không đếm ngược trong `@src/components/Timer.tsx`"_
 
-### 3.2 Chỉ định dòng code cụ thể (Line Range)
+### 3.2 Chọn chính xác đoạn cần sửa bằng Quote (`Cmd + L` / `Ctrl + L`)
 
-Khi file code quá dài (ví dụ file utils chứa 1000 dòng code), việc bắt Agent đọc cả file là lãng phí. Hãy chỉ định khoảng dòng chứa đoạn code lỗi.
+Khi file code hoặc tài liệu PDF rất dài (ví dụ 1000 dòng), bạn **không cần tự ngồi đếm từng dòng** kiểu *"từ dòng 120 đến 150"* như trước!
 
-```
-🗣️ Prompt mẫu:
-"Tôi cần sửa logic tính điểm Bonus. Hãy xem file src/utils/scoreHelper.ts từ dòng 120 đến 150 và sửa hàm calculateBonus:
-- Thêm hệ số nhân x1.5 nếu user trả lời dưới 5 giây."
-```
+Trong **Antigravity App**, bạn chỉ cần:
+1. Mở file (hoặc trang web trong Built-in Browser, hoặc file PDF) ở Side Panel.
+2. **Bôi đen đúng đoạn/hàm cần sửa** và bấm **`Quote`** (hoặc phím tắt **`Cmd + L`** trên macOS / **`Ctrl + L`** trên Windows/Linux).
+3. Đoạn trích kèm tên file sẽ tự động chèn gọn gàng vào ô chat!
 
-Bằng cách này, Agent chỉ nạp **30 dòng code** thay vì **1000 dòng code** vào RAM.
+*(Mẹo: nếu dùng CLI hoặc viết script không chọn chuột được, bạn vẫn có thể nói tên hàm, ví dụ *"sửa hàm `calculateBonus` trong `@src/utils/scoreHelper.ts`"*).*
 
 ---
 
@@ -134,7 +133,7 @@ graph TD
 ### 4.1 Chi tiết 3 tầng context:
 
 - **Layer 1: Core Context (Luôn mang theo)**
-  - _Nội dung:_ [AGENTS.md](file:///Users/tanthanh/Documents/Project/antigravity-vibe-coding-course/docs/section-04-context-engineering/lesson-02-project-context-documents.md#L106-L189) và [ARCHITECTURE.md](file:///Users/tanthanh/Documents/Project/antigravity-vibe-coding-course/docs/section-04-context-engineering/lesson-02-project-context-documents.md#L191-L260).
+  - _Nội dung:_ [AGENTS.md](lesson-02-project-context-documents.md#3-agentsmd--file-quan-trọng-nhất) và [ARCHITECTURE.md](lesson-02-project-context-documents.md#4-architecturemd--bản-đồ-dự-án).
   - _Mục đích:_ Giúp Agent hiểu quy tắc viết code (conventions) và kiến trúc tổng quan mà không cần scan code thực tế.
   - _Dung lượng:_ Cực kỳ nhẹ (~500 - 1000 tokens).
 
@@ -161,7 +160,7 @@ Cách bạn diễn đạt prompt ảnh hưởng rất lớn đến số lượng
 
 Yêu cầu Agent tránh giải thích dông dài và chỉ trả về đoạn code thay đổi hoặc file diff.
 
-```
+```text
 🗣️ Prompt mẫu:
 "Hãy sửa hàm formatCurrency trong src/utils/format.ts để handle thêm tiền tệ VND:
 - Yêu cầu: Trả về phần code thay đổi dưới dạng diff hoặc chỉ viết lại hàm formatCurrency. Không viết lại toàn bộ file."
@@ -172,7 +171,7 @@ Yêu cầu Agent tránh giải thích dông dài và chỉ trả về đoạn co
 
 ### 5.2 Sử dụng Path Reference thay vì Copy-Paste thủ công
 
-Đừng bao giờ copy nội dung code từ file rồi dán thẳng vào ô chat. Hãy dùng tính năng reference file của IDE. Khi bạn paste code thủ công, IDE không thể tối ưu hóa và đôi khi tạo ra các bản sao context trùng lặp.
+Đừng bao giờ copy nội dung code từ file rồi dán thẳng vào ô chat. Hãy dùng tính năng `@`-mentions hoặc Quote (`Cmd/Ctrl + L`) của Antigravity. Khi bạn paste code thủ công, hệ thống khó tối ưu hóa và dễ tạo ra các bản sao context trùng lặp.
 
 ---
 
@@ -188,9 +187,9 @@ Nhiều developer có thói quen viết các dòng này trong mọi prompt:
 
 Mỗi lần nhắc lại như vậy tốn khoảng 50 - 100 tokens. Qua 100 lượt chat, bạn mất **5,000 - 10,000 tokens** chỉ để nói những điều hiển nhiên.
 
-### 6.2 Giải pháp: Dùng Rules hệ thống
+### 6.2 Giải pháp: Dùng Rules hệ thống của Antigravity
 
-Trong Antigravity, bạn có thể thiết lập **Rules** (tương tự file `.cursorrules` hoặc file cấu hình Agent). Hệ thống sẽ tự động gửi các quy tắc này kèm theo yêu cầu dưới dạng System Prompt ngầm.
+Trong Antigravity, bạn cấu hình Rules ở **`AGENTS.md` / `GEMINI.md`** (không frontmatter, luôn bật) hoặc **`.agents/rules/*.md`** (có YAML frontmatter với 4 chế độ `always_on`, `model_decision`, `glob`, `manual`). Nhờ vậy chỉ những rule liên quan đến file đang sửa mới tự kích hoạt (trong ngân sách tối đa 20,000 tokens).
 
 ```mermaid
 flowchart LR
@@ -224,23 +223,21 @@ Hãy cùng so sánh hai cách tiếp cận khi thực hiện cùng một task: *
 
 ### 7.2 Trường hợp B: Áp dụng JIT Context (Just-in-Time)
 
-- **Prompt:**
-  ```
-  Đọc AGENTS.md.
-  Hãy thêm hiệu ứng hover (dùng Tailwind) và âm thanh click (dùng hàm playClickSound từ @src/utils/audio.ts) vào nút chọn đáp án trong src/components/QuizCard.tsx (dòng 80-120).
-  Chỉ trả về đoạn code thay đổi trong component, không viết lại toàn bộ file.
+- **Prompt (kết hợp `@` + Quote `Cmd/Ctrl + L`):**
+  ```text
+  Hãy thêm hiệu ứng hover (dùng Tailwind) và âm thanh click (dùng hàm playClickSound từ @src/utils/audio.ts) vào phần nút chọn đáp án đã Quote bên dưới trong @src/components/QuizCard.tsx.
+  Chỉ sửa đúng phần này, không thay đổi các component khác.
   ```
 - **Hành động của Agent:**
-  1. Đọc Layer 1: `AGENTS.md` (~400 tokens).
-  2. Đọc đoạn code cụ thể trong `QuizCard.tsx` dòng 80-120 (~300 tokens).
+  1. `AGENTS.md` đã tự nạp sẵn ở Layer 1 (~400 tokens).
+  2. Agent mở đúng phần Quote trong `QuizCard.tsx` và chữ ký hàm `playClickSound` (~300 tokens).
   3. Viết code thay đổi (~200 tokens).
-- **Token tiêu thụ:**
-  - Input: **900 tokens**.
-  - Output: **250 tokens**.
-  - **Tổng chi phí:** **1,150 tokens**.
+- **Ước tính dynamic context:**
+  - Input đọc file mới: **~1,000 tokens** (cộng thêm fixed overhead hệ thống như system prompt, lazy MCP list, rules).
+  - Output: **~250 tokens**.
 
 > [!TIP]
-> **Kết quả:** Tiết kiệm **~97.7% tokens**! Đồng thời, Agent phản hồi gần như ngay lập tức và code sinh ra chính xác 100%, không bị lẫn lộn các import thừa.
+> **Kết quả:** Loại bỏ hoàn toàn ~40,000+ tokens quét thư mục và đọc thừa, giúp Agent phản hồi gần như tức thì và tránh nhiễu sửa nhầm các file khác! *(Lưu ý: tỷ lệ tiết kiệm thực tế trên tổng hoá đơn phụ thuộc cả vào fixed system overhead & prompt caching).*
 
 ---
 
@@ -250,10 +247,10 @@ Hãy cùng so sánh hai cách tiếp cận khi thực hiện cùng một task: *
 
 Trước khi gửi bất kỳ yêu cầu nào cho Agent, hãy nhẩm nhanh checklist sau:
 
-- [ ] **1. Đích danh (Targeted):** Mình đã chỉ rõ file nào cần chỉnh sửa chưa? (Dùng `@` hoặc ghi rõ path).
-- [ ] **2. Khoanh vùng (Scoping):** Có thể giới hạn dòng code (line range) để giảm tải không?
-- [ ] **3. Tiết kiệm (Output control):** Đã yêu cầu Agent chỉ trả về phần code thay đổi (diff/partial) chưa?
-- [ ] **4. Tận dụng Rules:** Những convention chung (Framework, Styling) đã được đưa vào `AGENTS.md`/Rules chưa? (Tránh viết lại trong prompt).
+- [ ] **1. Đích danh (`@`):** Mình đã dùng `@` trỏ đúng file/tài liệu cần xử lý chưa?
+- [ ] **2. Khoanh vùng (`Quote`):** Nếu file dài, đã bôi đen + nhấn `Cmd/Ctrl + L` hoặc nêu tên hàm cụ thể chưa?
+- [ ] **3. Tiết kiệm Output:** Đã yêu cầu ngắn gọn thay vì viết lại toàn bộ file chưa?
+- [ ] **4. Tận dụng Rules:** Quy tắc chung đã nằm trong `AGENTS.md` / `.agents/rules/` chưa? (Nếu chưa, sửa xong nhớ gõ `/learn`!).
 
 ### 8.2 Bài tập thực hành
 
@@ -271,7 +268,7 @@ Hãy mở dự án English Practice Hub của bạn và thực hiện task sau t
 | Khái niệm                        | Ý nghĩa cốt lõi                               | Cách triển khai                                                    |
 | -------------------------------- | --------------------------------------------- | ------------------------------------------------------------------ |
 | **Minimal Viable Context (MVC)** | Chỉ cung cấp thông tin tối thiểu cần thiết.   | Loại bỏ file thừa, tập trung vào file chính.                       |
-| **Targeted References**          | Chỉ định chính xác file và khoảng dòng code.  | Dùng `@filename` và chỉ rõ `dòng X-Y`.                             |
+| **Targeted References**          | Chỉ định chính xác file và đoạn cần sửa.     | Dùng `@filename` và **Quote (`Cmd/Ctrl + L`)** hoặc nêu tên hàm.   |
 | **Layered Context**              | Phân tầng thông tin thành 3 lớp.              | Layer 1 (Core Docs) -> Layer 2 (Active Files) -> Layer 3 (Search). |
 | **Smart Prompting**              | Tối ưu hóa prompt đầu vào và cấu trúc đầu ra. | Yêu cầu trả về code diff/đoạn code ngắn gọn.                       |
 | **System Rules**                 | Tránh lặp lại các convention chung.           | Đưa convention vào Rules hệ thống/AGENTS.md.                       |

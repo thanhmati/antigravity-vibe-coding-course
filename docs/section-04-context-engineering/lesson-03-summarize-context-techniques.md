@@ -46,7 +46,7 @@ graph TD
 
 Khi conversation dài, **context window dần bị lấp đầy**:
 
-```
+```text
 Bắt đầu phiên:
 ┌──────────────────────────────────────────┐
 │ 📜 System (500 tk) │ 💬 Chat (200 tk)   │
@@ -100,64 +100,34 @@ flowchart LR
 | Sắp chuyển sang feature khác         | Compact trước khi chuyển             |
 | Agent respond chậm hơn bình thường   | Context window gần đầy, compact ngay |
 
-### 2.3 Prompt mẫu: Compact Context
+### 2.3 Cách làm chuẩn 2026 trong Antigravity: Dùng lệnh `/compact` tích hợp sẵn!
 
-**Cách 1: Compact toàn bộ phiên**
+Thay vì phải tự gõ prompt dài rồi copy-paste sang cuộc trò chuyện mới như trước đây, Google Antigravity (`App v2.21.0+` & `CLI v1.2.15+`) tích hợp sẵn lệnh **`/compact`** — tự động nén lịch sử thành **Checkpoint có cấu trúc** mà vẫn giữ nguyên:
+- Quyết định kỹ thuật & file paths quan trọng
+- Lỗi đã gặp & cách đã sửa (kể cả hướng thử nghiệm đã bỏ qua)
+- File/ảnh/PDF đang đính kèm, Background tasks, Subagents đang chạy, và **Artifacts** (`implementation_plan.md`, `task.md`)!
 
+> 💡 **Không đụng file trên ổ cứng:** `/compact` không gọi tool sửa file nào, và mọi tin nhắn cũ vẫn hiển thị nguyên trên màn hình để bạn cuộn lại đọc — nó chỉ thu gọn dữ liệu gửi cho AI ở các lượt tiếp theo.
+
+**2 chế độ sử dụng cực tiện:**
+
+1. **Compact and Stop (Nén xong tạm dừng):** Gõ đúng `/compact` ở đầu dòng để nén ngay sau khi vừa xong một cột mốc.
+   ```text
+   /compact
+   ```
+2. **Compact and Continue (Nén xong làm tiếp luôn trong 1 lượt):** Truyền thêm trọng tâm cần giữ lại và việc cần làm tiếp:
+   ```text
+   /compact Giữ nguyên các quyết định về OAuth token refresh và đường dẫn file đã sửa, bây giờ viết unit tests cho middleware mới.
+   ```
+
+**Kết quả thực tế khi chạy trên Antigravity CLI:**
+```text
+─────────────────────────── Conversation compacted ────────────────────────────
+   142 steps summarized · context 182.4k → ~31.2k (5.1k summary) · took 48s
 ```
-Hãy tóm tắt toàn bộ phiên làm việc hiện tại theo format sau:
+*(Con số `~31.2k` bao gồm phần tóm tắt mới cộng với phần cố định của hệ thống như rules, định nghĩa công cụ và MCP).*
 
-## Những gì đã hoàn thành
-- (liệt kê tasks đã xong)
-
-## Decisions đã đưa ra
-- (liệt kê các quyết định quan trọng về architecture, tech, approach)
-
-## Trạng thái hiện tại
-- Đang làm dở: (task nào)
-- File đã thay đổi: (danh sách file)
-
-## Vấn đề còn tồn tại
-- (bugs, blockers, TODO)
-```
-
-**Kết quả mẫu Agent trả về:**
-
-```markdown
-## Những gì đã hoàn thành
-
-- Tạo QuizCard component với 4 đáp án
-- Tạo mock data 20 câu hỏi grammar
-- Implement logic chọn đáp án đúng/sai
-
-## Decisions đã đưa ra
-
-- Dùng useState cho quiz state (không Redux vì scope nhỏ)
-- Timer dùng useEffect + setInterval
-- Score lưu trong component state, không persist
-
-## Trạng thái hiện tại
-
-- Đang làm dở: Timer countdown component
-- File đã thay đổi: QuizCard.tsx, grammar-questions.ts, GrammarPage.tsx
-
-## Vấn đề còn tồn tại
-
-- Timer chưa dừng khi chọn đáp án
-- Chưa có UI cho kết quả cuối quiz
-```
-
-**Cách 2: Compact và tiếp tục trong phiên mới**
-
-```
-Dựa trên summary sau đây, hãy tiếp tục công việc:
-
-[Paste summary ở trên vào đây]
-
-Đọc AGENTS.md trước, sau đó tiếp tục task đang dở: Timer countdown component.
-```
-
-→ Agent sẽ hiểu ngay context chỉ với **~1,000 tokens** thay vì phải đọc lại toàn bộ 25,000 tokens.
+> 💡 **Mẹo:** Bạn cũng có thể gõ **`/context`** trên Antigravity CLI bất kỳ lúc nào để mở bảng trực quan xem bao nhiêu % Context Window đang bị chiếm bởi Messages, Rules, Skills, MCP tools hay Checkpoints!
 
 ---
 
@@ -196,7 +166,7 @@ flowchart LR
 
 **Cuối mỗi phiên, chạy prompt này:**
 
-```
+```text
 Trước khi kết thúc, hãy tạo file handoff.md với nội dung sau:
 
 # Handoff – [Ngày hôm nay]
@@ -230,7 +200,7 @@ Trước khi kết thúc, hãy tạo file handoff.md với nội dung sau:
 
 **Đầu phiên mới:**
 
-```
+```text
 Đọc file AGENTS.md và handoff.md.
 Tiếp tục phát triển dự án từ nơi phiên trước dừng lại.
 Bắt đầu với task ưu tiên cao nhất trong "Next Steps".
@@ -267,7 +237,7 @@ flowchart TD
 
 > 💡 **Mẹo:** Lưu handoff files theo ngày trong thư mục `.handoff/` để có lịch sử:
 >
-> ```
+> ```text
 > .handoff/
 > ├── 2026-04-25.md
 > ├── 2026-04-26.md
@@ -309,18 +279,16 @@ graph TD
     style B6 fill:#10b981,stroke:#059669,color:#fff
 ```
 
-### 4.2 Cách áp dụng trong thực tế
+### 4.2 Giữ mạch chính sạch bằng `/btw` (Side Question)
 
-Antigravity tự động quản lý conversation history, nhưng bạn có thể **chủ động** áp dụng Sliding Window:
+Rất nhiều lần đang làm dở một tính năng lớn, bạn bỗng nảy ra một câu hỏi phụ kiểu: *"À, hàm retry API nằm ở file nào nhỉ?"* hoặc *"File config kia đang đặt port mấy?"*. Nếu hỏi thẳng vào cuộc trò chuyện chính, toàn bộ bước tìm kiếm và câu trả lời phụ đó sẽ **nằm vĩnh viễn trong Context Window** và làm nặng mọi lượt chat sau!
 
-**Khi conversation dài hơn 20-30 tin nhắn:**
-
+Antigravity có lệnh **`/btw <câu hỏi>`** (rẽ nhánh chỉ-đọc):
+```text
+/btw Logic retry cho API calls nằm ở đâu và tối đa mấy lần?
 ```
-Hãy tóm tắt toàn bộ conversation từ đầu đến giờ thành 1 đoạn summary ngắn gọn.
-Chỉ giữ lại: decisions quan trọng, files đã thay đổi, trạng thái hiện tại.
-Bỏ qua: các bước trung gian, code đã fix xong, discussions không còn relevant.
-Sau đó tiếp tục task hiện tại.
-```
+- **Cách hoạt động:** Antigravity rẽ nhánh tạm thời từ trạng thái hiện tại, tự đọc code/search để trả lời chính xác cho bạn **trong một tab Side Question riêng (App)** hoặc **thẻ nổi phía trên ô nhập (CLI)**.
+- **Kết quả:** Mạch làm việc chính vẫn chạy bình thường, **0 dòng rác** lọt vào lịch sử chính! *(Khi conversation thật sự quá dài >20–30 bước thăm dò, chỉ cần chạy `/compact <focus>` để giữ tin nhắn mới và nén phần cũ).*
 
 ### 4.3 Nguyên tắc: Giữ gì, bỏ gì?
 
@@ -363,33 +331,25 @@ flowchart TD
 | Agent "quên" quyết định gần đây              | Bạn vừa nói "dùng useState", Agent tạo Redux store           |
 | Agent sinh code ngày càng kém                | Quality giảm dần theo thời gian conversation                 |
 
-### 5.3 Cách xử lý: Context Quarantine
+### 5.3 Cách xử lý: Context Quarantine (Dùng Revert / Fork / New Conversation)
 
-**Bước 1: Dừng lại** — Đừng cố sửa trong conversation hiện tại.
+**Bước 1: Dừng lại ngay** — Bấm **Stop** (`Esc`/`Ctrl+C`). Đừng cố cãi nhau sửa lỗi trong mạch chat đã bị nhiễm.
 
-**Bước 2: Tạo summary sạch** — Compact chỉ giữ thông tin ĐÚNG:
+**Bước 2: Chọn 1 trong 2 lối thoát sạch:**
+- **Nếu lỗi mới xảy ra 1–2 lượt gần đây:** Dùng nút **Revert** trên tin nhắn trước đó (trong App) hoặc gõ **`/rewind`** (trên CLI) để **xoá sạch nhánh thử nghiệm sai** khỏi lịch sử và sửa lại prompt gốc! *(Bạn cũng có thể dùng **Fork** / `/fork` để thử hướng khác song song).*
+- **Nếu cả phiên dài đã bị rối:** Tạo một bản tổng kết sạch (hoặc lưu `handoff.md`), rồi bấm **New Conversation (`Cmd/Ctrl + N` / `/clear`)**:
 
-```
-Tóm tắt lại phiên làm việc, CHỈ BAO GỒM:
-- Những gì đã HOÀN THÀNH ĐÚNG
-- Decisions CUỐI CÙNG (không phải decisions đã bị thay đổi)
-- Trạng thái THỰC TẾ hiện tại của code
-
-KHÔNG bao gồm:
-- Các approaches đã bị reject
-- Code sai đã bị xoá/sửa
-- Discussions không dẫn đến kết quả
+```text
+Tóm tắt lại trạng thái THỰC TẾ trên ổ cứng lúc này (chỉ giữ quyết định cuối cùng và những phần đã chạy đúng, KHÔNG nhắc lại các hướng đã bỏ):
+- Đã hoàn thành đúng: ...
+- Quyết định cuối cùng: ...
+- Việc tiếp theo cần làm: ...
 ```
 
-**Bước 3: Mở conversation MỚI** với clean context:
+**Bước 3: Mở conversation MỚI** (`AGENTS.md` tự nạp sẵn) và bắt đầu sạch sẽ:
 
-```
-Đọc file AGENTS.md.
-
-Context từ phiên trước:
-[Paste summary sạch ở đây]
-
-Tiếp tục với task: [task cụ thể]
+```text
+Đọc @handoff.md và tiếp tục với task: [task cụ thể]
 ```
 
 ### 5.4 Khi nào nên Quarantine vs Compact?
@@ -449,14 +409,16 @@ flowchart TD
     style A5 fill:#3b82f6,stroke:#2563eb,color:#fff
 ```
 
-### Bảng tóm tắt 4 kỹ thuật
+### Bảng tóm tắt công cụ quản lý Context Antigravity 2026
 
-| Kỹ thuật           | Khi nào dùng               | Prompt mẫu                          | Token tiết kiệm |
-| ------------------ | -------------------------- | ----------------------------------- | --------------- |
-| **Compaction**     | Phiên dài >30 phút         | "Tóm tắt phiên làm việc..."         | ~50%            |
-| **Handoff**        | Cuối phiên / đầu phiên mới | "Tạo handoff.md..."                 | ~60%            |
-| **Sliding Window** | Conversation >20 messages  | "Tóm tắt msgs cũ, giữ msgs mới..."  | ~70%            |
-| **Quarantine**     | Agent lặp lỗi, hallucinate | Mở conversation mới + clean context | ~90%            |
+| Kỹ thuật / Lệnh | Khi nào dùng | Cách thực hiện | Kết quả |
+|---|---|---|---|
+| **`/compact [focus]`** | Vừa xong khám phá / milestone | Gõ `/compact` hoặc `/compact <focus>` | Tự nén thành checkpoint ngay trong phiên |
+| **`/btw <question>`** | Hỏi nhanh câu phụ | Gõ `/btw ...` | Trả lời ở tab phụ, 0 làm bẩn lịch sử chính |
+| **`/context` (CLI)** | Kiểm tra % token đang dùng | Gõ `/context` | Xem phân bổ Messages, Rules, MCP, Skills |
+| **`Revert` / `/rewind`** | Agent đi nhầm 1–2 lượt | Bấm **Revert** (App) / `/rewind` (CLI) | Cắt bỏ nhánh sai trước khi nó đầu độc context |
+| **`handoff.md`** | Cuối ngày / đổi phiên / đổi máy | Yêu cầu Agent ghi `handoff.md` | Bàn giao sạch sẽ cho phiên mới |
+| **Quarantine (`New`)** | Phiên dài bị nhiễm lặp lỗi | Mở phiên mới (`Cmd/Ctrl+N`) + `@handoff.md` | Reset hoàn toàn về RAM sạch |
 
 ---
 
@@ -471,9 +433,10 @@ flowchart TD
 
 **🔨 Trong phiên:**
 
-- [ ] Mỗi 30 phút: Đánh giá Agent có còn chính xác không
-- [ ] Nếu context dài: Compact lại
-- [ ] Nếu Agent lỗi lặp: Quarantine ngay
+- [ ] Hỏi chuyện bên lề → dùng **`/btw`**
+- [ ] Vừa xong giai đoạn khám phá code/tài liệu → chạy **`/compact [focus]`**
+- [ ] Agent vừa rẽ nhầm hướng → bấm **Revert** (`/rewind`) ngay lập tức
+- [ ] Context dài có dấu hiệu lặp lỗi >2 lần → Quarantine (mở phiên mới)
 
 **🌙 Kết thúc phiên:**
 
@@ -483,7 +446,7 @@ flowchart TD
 
 ### Ví dụ 1 ngày Vibe Coding tối ưu
 
-```
+```text
 09:00 - Bắt đầu
   └─ Đọc handoff.md + AGENTS.md
   └─ Tiếp tục Timer component (từ phiên trước)
@@ -514,12 +477,12 @@ flowchart TD
 
 ## 📝 Tóm tắt bài học
 
-| Kỹ thuật           | Ý tưởng cốt lõi                       | Khi nào dùng               |
-| ------------------ | ------------------------------------- | -------------------------- |
-| **Compaction**     | "Nén" conversation thành summary ngắn | Phiên dài >30 phút         |
-| **Handoff**        | Bàn giao context giữa các phiên       | Cuối phiên → đầu phiên mới |
-| **Sliding Window** | Giữ msgs mới + summary msgs cũ        | Conversation >20 messages  |
-| **Quarantine**     | Mở phiên mới khi context bị "nhiễm"   | Agent lặp lỗi >2 lần       |
+| Kỹ thuật | Ý tưởng cốt lõi | Công cụ trong Antigravity |
+|---|---|---|
+| **Compaction** | "Nén" lịch sử thành checkpoint giữ quyết định & file paths | **`/compact [focus]`** |
+| **Side Question** | Hỏi phụ chỉ-đọc không làm bẩn mạch chính | **`/btw <question>`** |
+| **Handoff** | Bàn giao context xuyên phiên / xuyên ngày | **`handoff.md`** + **`@handoff.md`** |
+| **Quarantine** | Cắt nhánh sai hoặc reset RAM khi context bị "nhiễm" | **Revert (`/rewind`)** hoặc **New Conversation** |
 
 **Nguyên tắc chung:** Đừng đợi Agent "quên" rồi mới xử lý. **Chủ động** compact và handoff **trước** khi vấn đề xảy ra.
 
@@ -527,7 +490,7 @@ flowchart TD
 
 ## ⏭️ Bài tiếp theo
 
-[**Bài 4: Just-in-Time Context – Chỉ cho Agent biết điều cần biết**](lesson-04-just-in-time-context.md) — Bạn sẽ học cách giảm 80% token bằng Targeted File References, Layered Context, và Smart Prompting.
+[**Bài 4: Just-in-Time Context – Chỉ cho Agent biết điều cần biết**](lesson-04-just-in-time-context.md) — Bạn sẽ học cách cắt giảm mạnh lượng token đọc thừa bằng Targeted File References (`@`, Quote), Layered Context, và Smart Prompting.
 
 ---
 

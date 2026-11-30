@@ -1,8 +1,8 @@
-# 📘 Bài 2: Antigravity 2.0 — Làm Quen Giao Diện & Các Thành Phần Chính
+# 📘 Bài 5.2: Giao diện Điều phối & Thành phần Multi-Agent
 
 > **Section:** Multi-Agent Systems & Orchestration — Hệ thống nhiều Agent phối hợp  
 > **Thời lượng:** 20-25 phút  
-> **Yêu cầu:** Đã hoàn thành Bài 1
+> **Yêu cầu:** Đã hoàn thành Bài 5.1
 
 ---
 
@@ -10,77 +10,83 @@
 
 Sau bài này, bạn sẽ:
 
-- ✅ Nắm vững cấu trúc bố cục giao diện mới của **Antigravity 2.0 IDE**.
-- ✅ Hiểu rõ chức năng của **Inbox**, **`/agents` panel**, và **Artifacts Tab**.
-- ✅ Biết cách cấu hình các thông số ban đầu trước khi khởi chạy một Agent.
+- ✅ Nắm vững bố cục điều phối Multi-Agent trên **Antigravity App** (Overview Panel, Side Panel, Swarm Pane, Artifacts) và **Antigravity CLI (`/agents`, `/tasks`)**
+- ✅ Phân biệt cách khởi chạy **Local Mode** vs **New Worktree Mode** *(và khi nào Knowledge Work không cần hỏi Worktree)*
+- ✅ Biết cách cấu hình đúng thế hệ model hiện hành (**Gemini 4 Neon / Carbon / Hydrogen**, **Claude Sonnet/Opus 5.5**, và **Orchestrator**) cho hệ thống Multi-Agent
 
 ---
 
-## 1. Bản đồ bố cục giao diện Antigravity 2.0
+## 1. Bố cục điều phối Multi-Agent trong Antigravity App
 
-Khi bạn mở phiên bản Antigravity 2.0, giao diện lập trình sẽ được chia thành 4 khu vực chức năng chính nhằm tối ưu hóa việc quản lý các Agent tự chạy ngầm:
+Khi chạy các tác vụ phức tạp hoặc Multi-Agent trong **Antigravity App**, các khu vực điều phối được bố trí rất gọn gàng thay vì nhồi nhét vào 4 ô cứng:
 
+```text
+┌──────────────────┬──────────────────────────────────┬──────────────────────────────┐
+│ 📂 SIDEBAR       │ 💬 CONVERSATION STREAM           │ 🧩 SIDE PANEL                │
+│                  │                                  │                              │
+│ • Projects       │ • Lịch sử & Step cards           │  ┌────────────────────────┐  │
+│ • Automations    │ • Artifact cards (Plan/Report)   │  │ 👁️ OVERVIEW PANEL      │  │
+│ • Customizations │ • Dynamic Workflow phases        │  │ • Changes (Files/Diff) │  │
+│ • Search (Cmd+K) │ • Link "Open the Swarm UI"       │  │ • Artifacts            │  │
+│                  │                                  │  │ • Subagents / Tasks    │  │
+│                  │ ┌──────────────────────────────┐ │  │ • Links / Side Qs      │  │
+│                  │ │ /, @, [Model/Orchestrator ▾] │ │  └────────────────────────┘  │
+│                  │ │ [Permissions Preset ▾]       │ │  • Tabs: Subagent Chat /     │
+│                  │ └──────────────────────────────┘ │    Swarm Board / Browser /   │
+│                  │                                  │    Review Diff / Terminal    │
+└──────────────────┴──────────────────────────────────┴──────────────────────────────┘
 ```
-┌─────────────────┬───────────────────────────┬──────────────────┐
-│                 │                           │  📋 ARTIFACTS    │
-│  💬 CHAT PANEL  │     💻 CODE EDITOR         │  - Plan Tab      │
-│  - Prompt Input │     (Workspace hiển thị)   │  - Task Tab      │
-│  - Slash Cmds   │                           │  - Walkthrough   │
-│                 │                           │                  │
-├─────────────────┴───────────────────────────┼──────────────────┤
-│           🎛️ CONTROL CENTER & LIVE LOGS     │  🤖 /AGENTS      │
-│           - Agent Execution logs            │  Inbox & Active  │
-│           - Terminal Output                 │  Subagents List  │
-└─────────────────────────────────────────────┴──────────────────┘
-```
 
-### 1.1 Khung Chat & Nhập Lệnh (Chat Panel)
-Nằm ở góc trái màn hình, đây là nơi bạn đưa ra Goal hoặc thảo luận với Parent Agent. Ở phiên bản 2.0, thanh input hỗ trợ các **Slash Commands** chuyên biệt như:
-*   `/goal`: Giao tác vụ dài hạn chạy autonomous.
-*   `/grill-me`: Bắt đầu phiên phỏng vấn làm rõ specs.
-*   `/browser`: Yêu cầu Agent mở trình duyệt để Visual QA.
-*   `/schedule`: Hẹn lịch chạy định kỳ hoặc đặt lịch nhắc nhở.
+### 1.1 Khung Chat & Thanh Composer
+- Gõ **`/`** để gọi lệnh điều phối: `/plan`, `/grill-me`, `/goal`, `/run-workflow`, `/swarm`, `/boost`, `/teamwork`, `/browser`, `/schedule`, `/automation`.
+- Gõ **`@`** để nhắc tới file, thư mục, rule, hoặc cuộc hội thoại cũ.
 
-### 1.2 Bảng Quản Lý Agent (`/agents` panel)
-Nằm ở phía dưới bên phải, đây là "bàn điều khiển trung tâm" của Multi-Agent:
-*   **Inbox (Hộp thư đến):** Nơi hiển thị các yêu cầu phê duyệt kế hoạch, cấp quyền đọc/ghi file hoặc các câu hỏi cần bạn trả lời trực tiếp.
-*   **Active Agents (Agent đang chạy):** Danh sách hiển thị theo dạng cây phân cấp các subagents đang hoạt động. Bạn có thể xem nhanh trạng thái (`Running`, `Paused`, `Completed`, `Failed`) hoặc nút **Kill** để chấm dứt các agent bị lỗi.
+### 1.2 Overview Panel & Side Panel (Bàn điều khiển trung tâm)
+- **Overview Panel** *(góc trên bên phải mỗi cuộc trò chuyện)* liệt kê đầy đủ: **Changes**, **Artifacts**, **Subagents**, **Background Tasks**, **Side Questions**, và **Links** mà phiên đó sinh ra.
+- Bấm vào bất kỳ **Subagent** nào trong Overview (hoặc thẻ Agent trong Dynamic Workflow / tab **Members** của **Swarm Pane**) để mở cuộc trò chuyện riêng của nó sang **Side Panel** theo dõi trực tiếp, duyệt quyền, hoặc nhắn chỉ thị riêng!
+- **Review Pane:** Bấm **Review** ở Overview để duyệt Diff theo *Uncommitted*, *Branch*, hoặc *Agent Edits*, để lại comment từng dòng gửi lại cho Agent.
 
-### 1.3 Khu Vực Trình Bày Artifacts (Artifacts Tab)
-Tự động hiển thị ở biên phải khi có Agent hoạt động. Thay vì mở các file Markdown thuần túy, Antigravity 2.0 render chúng dưới dạng giao diện tương tác:
-*   **Plan:** Hiển thị trực quan các tệp tin sẽ bị ảnh hưởng (Thêm mới, Sửa đổi, Xóa) kèm mã màu.
-*   **Task:** Danh sách checklist động, bạn có thể thấy các gạch đầu dòng tự động chuyển màu từ xám sang xanh lá kèm icon loading khi Agent bắt đầu code.
-*   **Walkthrough:** Hiển thị tóm tắt thay đổi, các tệp tin đã tạo và test kết quả kèm theo bằng chứng hình ảnh (nếu có).
+### 1.3 Trên Antigravity CLI (`agy`)
+Nếu bạn điều phối Multi-Agent qua Terminal:
+- **`/agents`:** Mở Agent Manager xem danh sách tất cả subagent (`Running`, `Idle`, `Killed`), nhấn `Enter` để xem suy nghĩ nội bộ (live thoughts & tool logs), hoặc bấm `k` để Kill.
+- **`/tasks` (hoặc `Ctrl + T`):** Xem các tác vụ nền, Dynamic Workflows và timers.
+- **`Alt + J`:** Nhảy tức thì tới subagent đang chờ bạn cấp quyền phê duyệt.
+- **`Ctrl + K`:** Phê duyệt nhanh yêu cầu của subagent ngay từ khung chat chính.
+- **`Alt + S` / `/swarm board`:** Mở bảng tin Swarm toàn màn hình trong terminal.
 
 ---
 
-## 2. Các thành phần điều khiển cấu hình cốt lõi
+## 2. Cấu hình quan trọng trước khi chạy Agent
 
-Trước khi chạy Agent, bạn cần nắm rõ 2 cấu hình quan trọng sau:
+### 2.1 Mode Selector: Local Mode vs New Worktree Mode
+*(Áp dụng ở Software Engineering layout trong Antigravity App; với Knowledge Work layout dành cho Non-Dev, hệ thống chạy thẳng trong thư mục dự án mà không hỏi bước này để tránh rườm rà).*
 
-### 2.1 Mode Selector (Trình chọn chế độ chạy)
-Khi nhập prompt và nhấn gửi, hệ thống sẽ hỏi bạn chọn mode:
-*   **Local Mode:** Sửa đổi trực tiếp trên code bạn đang làm việc.
-*   **New Worktree Mode (Khuyên dùng):** Tạo một bản sao thư mục dự án độc lập ở background để Agent làm việc, tránh xung đột code hiện tại của bạn.
+| Tiêu chí | 🏠 Local Mode | 🌲 New Worktree Mode |
+|---|---|---|
+| **Nơi chạy** | Trực tiếp trên thư mục dự án bạn đang mở | Tạo một nhánh Git Worktree cô lập ở nền |
+| **Khi nhiều Agent chạy song song** | Dễ dẫm chân lên file của nhau | **An toàn tuyệt đối** — mỗi luồng sửa trên bản sao riêng |
+| **Khi nào chọn?** | Task nhỏ, sửa nhanh 1–2 file, xem trực tiếp | Giao task lớn chạy nền, hoặc thử nghiệm tính năng mới |
 
-### 2.2 Reasoning Model Configuration
-Antigravity 2.0 hỗ trợ cấu hình model riêng biệt cho từng loại Agent:
-*   **Parent Agent (Orchestrator):** Thường sử dụng các model reasoning mạnh nhất (như Claude 3.5 Sonnet hoặc Gemini 1.5 Pro) để lập kế hoạch chính xác.
-*   **Subagents (Workers):** Có thể cấu hình sử dụng các model nhỏ hơn, nhanh hơn (như Gemini 1.5 Flash) để viết code nhanh và tiết kiệm chi phí token.
+### 2.2 Cấu hình Model cho Multi-Agent (Cập nhật 11/2026)
+Quên các model cũ từ 2024 như Gemini 1.5 hay Claude 3.5 đi! Hiện nay bạn có 2 cách phối hợp model cực mạnh:
+1. **Dùng chế độ `Orchestrator` (gói Paid Pro / Ultra / Enterprise):** Tự động ghép **Planner Model** (`Gemini 4 Neon`, `Gemini 4 Carbon`, hoặc `Claude Opus 5.5`) với **Executor Model** (`Gemini 4 Hydrogen` hoặc `Claude Sonnet 5.5`) ngay trong Settings > Models > Orchestrator Settings.
+2. **Chỉ định Model theo vai trò trong Multi-Agent:**
+   - **Worker / Browser / Audit hàng loạt:** Dùng **Gemini 4 Hydrogen** (`flash` tier) để chạy cực nhanh và tiết kiệm quota.
+   - **Planner / Verifier độc lập (Cross-model verification):** Dùng **Gemini 4 Neon (`High`/`Extra`)** hoặc **Claude Sonnet/Opus 5.5** để rà soát chéo, phát hiện lỗi mà model viết code bỏ sót!
 
 ---
 
 ## 📝 Tóm tắt bài học
 
-- **Giao diện Antigravity 2.0** được thiết kế để phục vụ việc lập trình không đồng bộ và giám sát nhiều Agent chạy ngầm.
-- **Inbox** là cầu nối giao tiếp duy nhất giúp bạn duyệt kế hoạch hoặc trả lời câu hỏi của Agent mà không bị trôi tin nhắn.
-- **`/agents` panel** giúp quản lý vòng đời của subagents (Theo dõi logs, Kill agent lỗi).
+- **Overview Panel + Side Panel** (App) và **`/agents` + `/tasks` + `Alt+J` / `Ctrl+K`** (CLI) là trung tâm giám sát Multi-Agent theo thời gian thực.
+- Dùng **New Worktree Mode** khi cần cô lập thay đổi code song song.
+- Phối hợp **Gemini 4 Neon / Carbon / Claude 5.5** (lập kế hoạch & phản biện) với **Gemini 4 Hydrogen** (thực thi tốc độ cao) hoặc bật sẵn **Orchestrator**.
 
 ---
 
 ## ⏭️ Bài tiếp theo
 
-**[Bài 3: Multi-Agent System là gì? Từ Single Agent → Multi-Agent](lesson-03-what-is-multi-agent.md)** — Bắt đầu đi sâu vào lý thuyết cốt lõi của Multi-Agent: tại sao một Agent đơn lẻ bị giới hạn và cách thiết lập một đội ngũ AI phối hợp làm việc nhịp nhàng.
+**[Bài 5.3: Multi-Agent System là gì? Ma trận Chọn Công cụ Antigravity](lesson-03-what-is-multi-agent.md)** — Hiểu 4 mô hình phối hợp kinh điển và bảng quyết định chính xác khi nào dùng Single Agent, Subagents, `/run-workflow`, `/swarm`, `/boost`, hay `/teamwork`.
 
 ---
 
